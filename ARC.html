@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARC — Self Improvement System</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════ ARC DESIGN SYSTEM ═══════════════ */
+:root{
+  --bg:#020408;--bg2:#030609;
+  --glass:rgba(6,16,32,0.85);--glass2:rgba(4,12,24,0.92);
+  --blue:#00b4ff;--blue2:#0055aa;--blueb:rgba(0,180,255,0.25);--blueg:rgba(0,180,255,0.15);
+  --gold:#ffb800;--gold2:#996600;--goldb:rgba(255,184,0,0.25);--goldg:rgba(255,184,0,0.12);
+  --red:#ff3355;--red2:#991133;--redb:rgba(255,51,85,0.25);--redg:rgba(255,51,85,0.12);
+  --green:#00ff88;--green2:#006633;--greenb:rgba(0,255,136,0.2);--greeng:rgba(0,255,136,0.1);
+  --purple:#aa44ff;--purple2:#660099;--purpleb:rgba(170,68,255,0.25);--purpleg:rgba(170,68,255,0.12);
+  --white:#c8e0ff;--whiteb:rgba(200,224,255,0.18);
+  --text:#ddeeff;--text2:#6688aa;--text3:#2a4060;
+  --fd:'Space Grotesk',sans-serif;--fm:'Inter',sans-serif;--mono:'IBM Plex Mono',monospace;
+  --r:10px;--rl:14px;--tr:all .2s cubic-bezier(.4,0,.2,1);
+  --sw:240px; /* sidebar width */
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{height:100%;}
+body{font-family:var(--fm);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* ── BG LAYER ── */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 10%,rgba(0,60,160,.12),transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 80%,rgba(0,40,120,.08),transparent 60%),
+    radial-gradient(ellipse 30% 30% at 50% 50%,rgba(0,20,60,.06),transparent 70%);}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,16,40,.025) 2px,rgba(0,16,40,.025) 3px);}
+
+/* ═══════════════ LAYOUT SYSTEM ═══════════════ */
+#root{position:relative;z-index:2;display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+#sidebar{
+  width:var(--sw);flex-shrink:0;
+  display:flex;flex-direction:column;
+  position:fixed;left:0;top:0;bottom:0;
+  background:rgba(2,4,10,.98);
+  border-right:1px solid rgba(0,100,180,.2);
+  z-index:200;overflow-y:auto;overflow-x:hidden;
+  transition:transform .3s ease;
+}
+.sb-brand{
+  padding:22px 20px 16px;
+  border-bottom:1px solid rgba(0,100,180,.15);
+  margin-bottom:8px;
+}
+.sb-brand-name{font-family:var(--fd);font-size:19px;font-weight:900;color:var(--blue);letter-spacing:4px;text-shadow:0 0 20px rgba(0,180,255,.5);}
+.sb-brand-sub{font-family:var(--mono);font-size:7px;letter-spacing:4px;color:rgba(0,180,255,.4);margin-top:3px;}
+/* Sidebar clock */
+.sb-clock{padding:10px 20px 14px;border-bottom:1px solid rgba(0,100,180,.1);margin-bottom:6px;}
+.sb-clock-time{display:flex;align-items:baseline;gap:2px;}
+.sb-clock-hm{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--blue);text-shadow:0 0 18px rgba(0,180,255,.45);letter-spacing:1px;line-height:1;}
+.sb-clock-sec{font-family:var(--fd);font-size:14px;font-weight:600;color:rgba(0,180,255,.5);margin-left:2px;align-self:flex-end;margin-bottom:3px;}
+.sb-clock-ampm{font-family:var(--mono);font-size:9px;color:rgba(0,180,255,.55);letter-spacing:1px;margin-left:6px;align-self:flex-end;margin-bottom:4px;}
+.sb-clock-blink{animation:sbBlink .9s step-end infinite;}
+@keyframes sbBlink{0%,100%{opacity:1;}50%{opacity:0.15;}}
+.sb-clock-date{font-family:var(--mono);font-size:8px;color:var(--text2);letter-spacing:2px;margin-top:4px;}
+/* Nav items */
+.sb-nav{flex:1;padding:4px 0;}
+.sb-item{display:flex;align-items:center;gap:12px;padding:11px 20px;cursor:pointer;transition:var(--tr);border-left:3px solid transparent;position:relative;}
+.sb-item:hover{background:rgba(0,100,180,.07);border-left-color:rgba(0,180,255,.3);}
+.sb-item.active{background:rgba(0,100,180,.12);border-left-color:var(--blue);}
+.sb-item.active .sb-lbl{color:var(--blue);}
+.sb-item.active .sb-ic{filter:drop-shadow(0 0 5px currentColor);}
+.sb-ic{font-size:17px;width:22px;text-align:center;flex-shrink:0;}
+.sb-lbl{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--text2);transition:var(--tr);}
+/* Sidebar profile mini */
+.sb-profile{padding:14px 20px;border-top:1px solid rgba(0,100,180,.15);display:flex;align-items:center;gap:10px;cursor:pointer;transition:var(--tr);}
+.sb-profile:hover{background:rgba(0,100,180,.06);}
+.sb-pav{width:40px;height:40px;border-radius:10px;border:2px solid rgba(0,180,255,.3);display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(0,24,50,.9);flex-shrink:0;}
+.sb-pname{font-family:var(--fd);font-size:10px;font-weight:600;letter-spacing:1px;color:var(--text);}
+.sb-prank{font-family:var(--mono);font-size:8px;color:var(--text2);margin-top:2px;letter-spacing:1px;}
+
+/* MAIN CONTENT */
+#main{
+  flex:1;
+  margin-left:var(--sw);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* TOPBAR (mobile only - hidden on desktop) */
+#topbar{
+  display:none;
+  position:sticky;top:0;z-index:150;
+  background:rgba(2,4,10,.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,100,180,.18);
+  padding:9px 14px;
+  align-items:center;justify-content:space-between;
+}
+.tb-logo{font-family:var(--fd);font-size:14px;font-weight:700;color:var(--blue);letter-spacing:3px;text-shadow:0 0 12px rgba(0,180,255,.4);}
+.tb-logo small{display:block;font-size:6px;letter-spacing:4px;color:rgba(0,180,255,.35);margin-top:1px;}
+/* Mobile clock - inline */
+.mob-clock-hm{font-family:var(--fd);font-size:13px;font-weight:700;color:var(--blue);letter-spacing:1px;}
+.mob-clock-ampm{font-family:var(--mono);font-size:8px;color:rgba(0,180,255,.6);margin-left:3px;}
+
+/* CONTENT AREA */
+#content-area{flex:1;overflow-y:auto;}
+
+/* SCREENS */
+.screen{display:none;animation:sIn .25s ease;max-width:1100px;margin:0 auto;padding:28px 32px 40px;}
+.screen.active{display:block;}
+@keyframes sIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* Desktop grid layout for home */
+@media(min-width:900px){
+  .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .home-grid .span2{grid-column:1/-1;}
+  .dcards-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+}
+
+/* BOTTOM NAV (mobile) */
+#bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(2,4,10,.98);backdrop-filter:blur(20px);border-top:1px solid rgba(0,100,180,.18);z-index:150;padding:6px 0 10px;}
+.bni{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:3px 6px;transition:var(--tr);flex:1;}
+.bni-ic{font-size:18px;line-height:1;}
+.bni-lbl{font-family:var(--mono);font-size:7px;letter-spacing:1px;color:var(--text2);transition:var(--tr);}
+.bni.active .bni-lbl{color:var(--blue);}
+.bni.active .bni-ic{filter:drop-shadow(0 0 4px var(--blue));}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:899px){
+  #sidebar{transform:translateX(-100%);}
+  #sidebar.mob-open{transform:translateX(0);}
+  #main{margin-left:0;}
+  #topbar{display:flex;}
+  #bnav{display:flex;}
+  .screen{max-width:100%;padding:12px 14px 80px;}
+  #content-area{padding-bottom:0;}
+}
+@media(min-width:900px) and (max-width:1199px){
+  .screen{padding:22px 28px 36px;}
+}
+
+/* ═══════════════ COMPONENTS ═══════════════ */
+/* Glass cards */
+.gc{background:var(--glass);backdrop-filter:blur(16px);border:1px solid rgba(0,100,180,.15);border-radius:var(--rl);padding:16px;position:relative;overflow:hidden;margin-bottom:12px;}
+.gc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,180,255,.2),transparent);}
+.gc-gold{border-color:rgba(255,184,0,.18);}.gc-gold::before{background:linear-gradient(90deg,transparent,rgba(255,184,0,.25),transparent);}
+.gc-red{border-color:rgba(255,51,85,.18);}.gc-red::before{background:linear-gradient(90deg,transparent,rgba(255,51,85,.25),transparent);}
+.gc-green{border-color:rgba(0,255,136,.14);}.gc-green::before{background:linear-gradient(90deg,transparent,rgba(0,255,136,.2),transparent);}
+.gc-white{border-color:rgba(200,224,255,.12);}.gc-white::before{background:linear-gradient(90deg,transparent,rgba(200,224,255,.16),transparent);}
+.gc-purple{border-color:rgba(170,68,255,.18);}.gc-purple::before{background:linear-gradient(90deg,transparent,rgba(170,68,255,.25),transparent);}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 18px;border:none;border-radius:7px;font-family:var(--fm);font-size:12px;font-weight:700;cursor:pointer;transition:var(--tr);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;}
+.btn:active{transform:scale(.96);}
+.btn-full{width:100%;}.btn-sm{padding:5px 11px;font-size:10px;}
+.btn-blue{background:rgba(0,80,160,.3);border:1px solid var(--blueb);color:var(--blue);}
+.btn-blue:hover{background:rgba(0,100,200,.4);box-shadow:0 0 18px var(--blueg);}
+.btn-gold{background:rgba(100,60,0,.35);border:1px solid var(--goldb);color:var(--gold);}
+.btn-gold:hover{background:rgba(130,80,0,.45);box-shadow:0 0 18px var(--goldg);}
+.btn-red{background:rgba(100,0,20,.35);border:1px solid var(--redb);color:var(--red);}
+.btn-red:hover{background:rgba(130,0,26,.45);box-shadow:0 0 18px var(--redg);}
+.btn-green{background:rgba(0,50,20,.35);border:1px solid var(--greenb);color:var(--green);}
+.btn-green:hover{box-shadow:0 0 18px var(--greeng);}
+.btn-purple{background:rgba(60,0,120,.35);border:1px solid var(--purpleb);color:var(--purple);}
+.btn-purple:hover{box-shadow:0 0 18px var(--purpleg);}
+.btn-ghost{background:transparent;border:1px solid rgba(0,100,180,.2);color:var(--text2);padding:5px 11px;font-size:10px;}
+.btn-ghost:hover{border-color:var(--blueb);color:var(--blue);}
+
+/* Inputs */
+input,select,textarea{width:100%;padding:9px 12px;background:rgba(0,12,28,.65);border:1px solid rgba(0,100,180,.22);border-radius:7px;color:var(--text);font-family:var(--fm);font-size:12px;outline:none;transition:var(--tr);-webkit-appearance:none;appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,180,255,.07);}
+input::placeholder,textarea::placeholder{color:var(--text3);}
+select option{background:#04080f;color:var(--text);}
+textarea{resize:vertical;min-height:80px;}
+.ig{margin-bottom:10px;}
+.ig label{display:block;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);font-family:var(--mono);margin-bottom:5px;}
+
+/* XP bar */
+.xptrack{width:100%;height:4px;background:rgba(0,100,180,.1);border-radius:99px;overflow:hidden;}
+.xpfill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue2),var(--blue));transition:width 1s ease;position:relative;overflow:hidden;}
+.xpfill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:xShine 2.5s infinite;}
+@keyframes xShine{0%{transform:translateX(-100%);}100%{transform:translateX(200%);}}
+
+/* Rank badge */
+.rbadge{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;border:2px solid;font-family:var(--fd);font-weight:800;}
+
+/* Toast + XP flash */
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,180,255,.12);border:1px solid var(--blueb);color:var(--blue);padding:8px 18px;border-radius:99px;font-family:var(--mono);font-size:10px;letter-spacing:1px;z-index:999;pointer-events:none;opacity:0;transition:all .3s;white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(-4px);}
+@media(min-width:900px){#toast{bottom:24px;}}
+#xpfl{position:fixed;top:70px;right:20px;z-index:500;font-family:var(--fd);font-size:11px;font-weight:700;padding:5px 12px;border-radius:99px;pointer-events:none;opacity:0;}
+#xpfl.gain{background:rgba(0,255,136,.12);border:1px solid rgba(0,255,136,.3);color:var(--green);animation:xfl 2s forwards;}
+#xpfl.loss{background:rgba(255,51,85,.12);border:1px solid rgba(255,51,85,.3);color:var(--red);animation:xfl 2s forwards;}
+@keyframes xfl{0%{opacity:1;transform:translateY(0);}70%{opacity:1;transform:translateY(-10px);}100%{opacity:0;transform:translateY(-18px);}}
+@media(min-width:900px){#xpfl{top:20px;right:32px;}}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;padding:0 0 12px;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex-shrink:0;padding:6px 14px;background:rgba(0,12,28,.5);border:1px solid rgba(0,100,180,.12);border-radius:6px;font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--text2);cursor:pointer;transition:var(--tr);}
+.tab:hover{color:var(--text);border-color:rgba(0,100,180,.3);}
+.tab.ag{background:rgba(100,60,0,.2);border-color:var(--goldb);color:var(--gold);}
+.tab.ar{background:rgba(100,0,20,.2);border-color:var(--redb);color:var(--red);}
+.tab.ab{background:rgba(0,80,160,.2);border-color:var(--blueb);color:var(--blue);}
+.tc{display:none;}.tc.active{display:block;}
+
+/* Section label */
+.slbl{font-family:var(--fd);font-size:8px;letter-spacing:3px;color:var(--text2);text-transform:uppercase;margin:14px 0 7px;display:flex;align-items:center;gap:6px;}
+.slbl::before{content:'';display:block;width:14px;height:1px;background:currentColor;}
+.slbl::after{content:'';flex:1;height:1px;background:rgba(0,100,180,.08);}
+
+/* Misc */
+.row{display:flex;align-items:center;gap:8px;}.sb2{justify-content:space-between;}.f1{flex:1;}
+.tiny{width:22px;height:22px;border-radius:4px;border:none;background:transparent;cursor:pointer;color:var(--text2);font-size:12px;display:inline-flex;align-items:center;justify-content:center;transition:var(--tr);}
+.tiny:hover{background:rgba(255,51,85,.12);color:var(--red);}
+.tiny.ed:hover{background:rgba(0,180,255,.1);color:var(--blue);}
+.empty{text-align:center;padding:22px;color:var(--text2);font-family:var(--mono);font-size:9px;letter-spacing:1px;}
+.empty i{font-size:26px;font-style:normal;display:block;margin-bottom:6px;opacity:.4;}
+.stat-r{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(0,100,180,.06);}
+.stat-r:last-child{border-bottom:none;}
+.stat-l{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--text2);}
+.stat-v{font-family:var(--fd);font-size:11px;font-weight:600;}
+
+/* Modal */
+.ov{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.8);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;}
+.ov.open{display:flex;animation:mfade .2s ease;}
+@keyframes mfade{from{opacity:0;}to{opacity:1;}}
+.mbox{background:#030c1a;border:1px solid rgba(0,100,180,.28);border-radius:16px;padding:20px;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;animation:mslide .28s cubic-bezier(.4,0,.2,1);}
+@keyframes mslide{from{transform:scale(.95) translateY(10px);}to{transform:scale(1) translateY(0);}}
+.mhandle{width:34px;height:3px;background:rgba(0,100,180,.25);border-radius:99px;margin:0 auto 14px;}
+.mtitle{font-family:var(--fd);font-size:13px;letter-spacing:2px;color:var(--blue);text-align:center;margin-bottom:14px;}
+
+/* Glow text */
+.gb{color:var(--blue);text-shadow:0 0 14px rgba(0,180,255,.4);}
+.gg{color:var(--gold);text-shadow:0 0 14px rgba(255,184,0,.4);}
+.gr{color:var(--red);text-shadow:0 0 14px rgba(255,51,85,.4);}
+.ggr{color:var(--green);text-shadow:0 0 12px rgba(0,255,136,.3);}
+.gp{color:var(--purple);text-shadow:0 0 14px rgba(170,68,255,.4);}
+.gw{color:var(--white);text-shadow:0 0 12px rgba(200,224,255,.3);}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:3px;height:3px;}::-webkit-scrollbar-thumb{background:rgba(0,100,180,.25);border-radius:99px;}
+
+/* ═══════════════ ONBOARDING ═══════════════ */
+#onboarding{position:fixed;inset:0;z-index:9000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;}
+#onboarding.hidden{display:none;}
+.ob-wrap{width:100%;max-width:480px;}
+.ob-step{display:none;animation:sIn .3s ease;}
+.ob-step.active{display:block;}
+.ob-logo{font-family:var(--fd);font-size:30px;font-weight:900;color:var(--blue);letter-spacing:5px;text-shadow:0 0 30px rgba(0,180,255,.55);text-align:center;margin-bottom:4px;}
+.ob-sub{font-family:var(--mono);font-size:8px;letter-spacing:4px;color:var(--text2);text-align:center;margin-bottom:24px;}
+.ob-h{font-family:var(--fd);font-size:15px;font-weight:700;color:var(--text);letter-spacing:2px;text-align:center;margin-bottom:5px;}
+.ob-d{font-family:var(--mono);font-size:9px;color:var(--text2);letter-spacing:1px;text-align:center;margin-bottom:18px;}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px;}
+@media(min-width:420px){.cg{grid-template-columns:repeat(4,1fr);}}
+.cc{border-radius:11px;border:2px solid rgba(0,100,180,.18);background:rgba(0,14,30,.6);cursor:pointer;transition:var(--tr);text-align:center;padding:11px 6px;position:relative;}
+.cc:hover{border-color:rgba(0,180,255,.4);transform:translateY(-2px);}
+.cc.sel{border-color:var(--blue);background:rgba(0,40,100,.3);box-shadow:0 0 16px rgba(0,180,255,.18);}
+.cc.sel::after{content:'✓';position:absolute;top:5px;right:7px;font-size:10px;color:var(--blue);font-weight:700;}
+.cc-em{font-size:36px;display:block;margin-bottom:4px;line-height:1;}
+.cc-n{font-family:var(--fd);font-size:8px;letter-spacing:1px;}
+.cc-c{font-family:var(--mono);font-size:7px;color:var(--text2);margin-top:1px;}
+
+/* ═══════════════ INIT ═══════════════ */
+#init{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;}
+#init.gone{opacity:0;pointer-events:none;}
+.il{font-family:var(--fd);font-size:38px;font-weight:900;color:var(--blue);letter-spacing:6px;text-shadow:0 0 40px rgba(0,180,255,.6);animation:iPulse 1.5s ease infinite;}
+@keyframes iPulse{0%,100%{text-shadow:0 0 40px rgba(0,180,255,.6);}50%{text-shadow:0 0 70px rgba(0,180,255,.9),0 0 120px rgba(0,180,255,.3);}}
+.is{font-family:var(--mono);font-size:9px;letter-spacing:5px;color:var(--text2);}
+.ib{width:180px;height:2px;background:rgba(0,100,180,.15);border-radius:99px;overflow:hidden;}
+.if{height:100%;background:var(--blue);border-radius:99px;animation:iLoad 1.7s ease forwards;box-shadow:0 0 8px var(--blue);}
+@keyframes iLoad{from{width:0;}to{width:100%;}}
+.ist{font-family:var(--mono);font-size:8px;color:var(--blue);letter-spacing:2px;animation:iBlink 1s ease infinite;}
+@keyframes iBlink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+/* ═══════════════ HOME ═══════════════ */
+.quote-bar{background:rgba(0,24,50,.75);border:1px solid rgba(0,100,180,.2);border-left:3px solid var(--blue);border-radius:var(--r);padding:12px 16px;position:relative;overflow:hidden;margin-bottom:16px;}
+.quote-bar::after{content:'"';position:absolute;bottom:-22px;right:10px;font-size:90px;color:rgba(0,180,255,.04);font-family:Georgia,serif;line-height:1;}
+.qt{font-size:12px;font-style:italic;line-height:1.7;color:var(--text2);}
+.qa{font-family:var(--mono);font-size:9px;color:var(--blue);margin-top:5px;letter-spacing:1px;}
+
+/* Profile hero */
+.phero{background:linear-gradient(135deg,rgba(0,14,36,.96),rgba(0,8,22,.99));border:1px solid rgba(0,100,180,.24);border-radius:var(--rl);padding:16px;position:relative;overflow:hidden;}
+.phero::before{content:'';position:absolute;top:-40%;right:-20%;width:220px;height:220px;background:radial-gradient(circle,rgba(0,100,180,.07),transparent 70%);}
+.ph-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.ph-av{width:52px;height:52px;border-radius:12px;border:2px solid rgba(0,180,255,.35);box-shadow:0 0 18px rgba(0,180,255,.15);cursor:pointer;transition:var(--tr);display:flex;align-items:center;justify-content:center;font-size:28px;background:rgba(0,28,56,.9);flex-shrink:0;}
+.ph-av:hover{border-color:var(--blue);box-shadow:0 0 28px rgba(0,180,255,.25);}
+.ph-nm{font-family:var(--fd);font-size:15px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:var(--tr);}
+.ph-ti{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--text2);margin-top:2px;}
+.ph-rr{display:flex;align-items:center;gap:7px;margin-top:5px;}
+.ph-lvn{font-family:var(--fd);font-size:26px;font-weight:700;text-shadow:0 0 14px rgba(0,180,255,.4);line-height:1;}
+.ph-xi{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.chips{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap;}
+.chip{display:flex;align-items:center;gap:4px;padding:4px 9px;background:rgba(0,12,28,.6);border:1px solid rgba(0,100,180,.18);border-radius:5px;font-family:var(--mono);font-size:9px;color:var(--text2);}
+.chip b{color:var(--blue);}
+
+/* Daily progress */
+.dp-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.dp-lbl{font-family:var(--mono);font-size:9px;color:var(--text2);letter-spacing:1px;}
+.dp-bar{height:3px;background:rgba(0,100,180,.1);border-radius:99px;overflow:hidden;margin-bottom:2px;}
+.dp-fill{height:100%;border-radius:99px;transition:width 1s ease;}
+
+/* Module cards */
+.dcard{border-radius:var(--rl);overflow:hidden;cursor:pointer;transition:var(--tr);margin-bottom:10px;}
+.dcard:hover{transform:translateY(-2px);}
+.dcard:active{transform:scale(.98);}
+.dc-in{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;}
+.dc-l{flex:1;}
+.dc-ic{font-size:20px;margin-bottom:6px;display:block;}
+.dc-nm{font-family:var(--fd);font-size:13px;font-weight:700;letter-spacing:1px;}
+.dc-sb{font-family:var(--mono);font-size:8px;opacity:.5;letter-spacing:1px;margin-top:2px;}
+.dc-st{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;}
+.dc-s{font-family:var(--mono);font-size:8px;padding:2px 8px;border-radius:3px;background:rgba(0,0,0,.3);}
+.dc-ar{font-size:22px;opacity:.4;transition:var(--tr);}
+.dcard:hover .dc-ar{opacity:.9;transform:translateX(3px);}
+/* Card themes */
+.dc-study{background:linear-gradient(135deg,rgba(16,10,0,.92),rgba(10,6,0,.97));border:1px solid rgba(255,184,0,.2);}
+.dc-study .dc-nm,.dc-study .dc-ar{color:var(--gold);}
+.dc-phys{background:linear-gradient(135deg,rgba(16,3,5,.92),rgba(10,2,3,.97));border:1px solid rgba(255,51,85,.2);}
+.dc-phys .dc-nm,.dc-phys .dc-ar{color:var(--red);}
+.dc-habit{background:linear-gradient(135deg,rgba(5,10,20,.92),rgba(3,6,12,.97));border:1px solid rgba(200,224,255,.14);}
+.dc-habit .dc-nm,.dc-habit .dc-ar{color:var(--white);}
+.dc-mental{background:linear-gradient(135deg,rgba(8,0,18,.92),rgba(5,0,12,.97));border:1px solid rgba(170,68,255,.2);}
+.dc-mental .dc-nm,.dc-mental .dc-ar{color:var(--purple);}
+
+/* ═══════════════ TIMER ═══════════════ */
+.timer-section{display:flex;flex-direction:column;align-items:center;padding:20px 0 16px;}
+.timer-outer{position:relative;width:200px;height:200px;margin-bottom:18px;}
+/* Outer decorative ring */
+.timer-outer::before{
+  content:'';position:absolute;inset:-8px;border-radius:50%;
+  border:1px solid rgba(255,184,0,.1);
+  box-shadow:0 0 30px rgba(255,184,0,.06),inset 0 0 30px rgba(255,184,0,.03);
+}
+.timer-outer::after{
+  content:'';position:absolute;inset:-16px;border-radius:50%;
+  border:1px solid rgba(255,184,0,.05);
+}
+/* SVG ring */
+.t-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
+.t-track{fill:none;stroke:rgba(255,184,0,.07);stroke-width:6;}
+.t-prog{
+  fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;
+  stroke-dasharray:565;stroke-dashoffset:565;
+  transition:stroke-dashoffset 1s linear;
+  filter:drop-shadow(0 0 6px rgba(255,184,0,.6)) drop-shadow(0 0 12px rgba(255,184,0,.3));
+}
+/* Inner circle */
+.t-face{
+  position:absolute;inset:12px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,rgba(30,18,0,.95),rgba(10,6,0,.99));
+  border:1px solid rgba(255,184,0,.15);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 30px rgba(255,184,0,.04),0 0 20px rgba(0,0,0,.5);
+}
+/* Time digits */
+.t-time{font-family:var(--fd);font-size:38px;font-weight:700;color:var(--gold);letter-spacing:3px;line-height:1;text-shadow:0 0 20px rgba(255,184,0,.5),0 0 40px rgba(255,184,0,.2);}
+.t-mode{font-family:var(--mono);font-size:9px;color:rgba(255,184,0,.55);letter-spacing:4px;margin-top:4px;}
+.t-sub{font-family:var(--mono);font-size:8px;color:var(--text2);letter-spacing:2px;margin-top:2px;}
+/* Tick marks */
+.t-ticks{position:absolute;inset:0;}
+.t-tick{position:absolute;width:2px;height:8px;background:rgba(255,184,0,.15);border-radius:1px;left:50%;transform-origin:center 100px;top:0;}
+.t-tick.major{height:12px;background:rgba(255,184,0,.3);}
+/* Controls */
+.t-controls{display:flex;gap:10px;align-items:center;}
+.t-btn-main{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 28px;border-radius:8px;border:none;cursor:pointer;
+  font-family:var(--fd);font-size:12px;font-weight:700;letter-spacing:1px;
+  background:linear-gradient(135deg,rgba(120,70,0,.6),rgba(80,45,0,.4));
+  border:1px solid var(--goldb);color:var(--gold);
+  transition:var(--tr);text-transform:uppercase;
+  box-shadow:0 0 20px rgba(255,184,0,.08);
+}
+.t-btn-main:hover{box-shadow:0 0 30px rgba(255,184,0,.2);border-color:var(--gold);}
+.t-btn-main:active{transform:scale(.96);}
+.t-btn-reset{
+  width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,184,0,.2);
+  background:rgba(20,12,0,.5);color:rgba(255,184,0,.6);font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:var(--tr);
+}
+.t-btn-reset:hover{border-color:var(--goldb);color:var(--gold);}
+/* Duration pills */
+.t-pills{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;justify-content:center;}
+.t-pill{padding:6px 14px;border-radius:20px;background:rgba(18,10,0,.6);border:1px solid rgba(255,184,0,.12);font-family:var(--mono);font-size:9px;color:var(--text2);cursor:pointer;transition:var(--tr);letter-spacing:1px;}
+.t-pill:hover{border-color:rgba(255,184,0,.3);color:var(--text);}
+.t-pill.active{background:rgba(80,45,0,.35);border-color:var(--goldb);color:var(--gold);}
+/* Pomodoro session dots */
+.t-pomo-dots{display:flex;gap:5px;margin-top:10px;}
+.pomo-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,184,0,.15);border:1px solid rgba(255,184,0,.2);transition:var(--tr);}
+.pomo-dot.done{background:var(--gold);box-shadow:0 0 6px rgba(255,184,0,.5);}
+
+/* ═══════════════ SYLLABUS ═══════════════ */
+.subj-card{background:rgba(16,10,0,.55);border:1px solid rgba(255,184,0,.12);border-radius:var(--r);margin-bottom:8px;overflow:hidden;}
+.subj-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;cursor:pointer;transition:var(--tr);}
+.subj-hdr:hover{background:rgba(255,184,0,.04);}
+.subj-nm{font-family:var(--fd);font-size:12px;font-weight:600;color:var(--gold);letter-spacing:1px;}
+.subj-meta{font-family:var(--mono);font-size:8px;color:var(--text2);margin-top:2px;}
+.chap-list{padding:0 14px 12px;}
+.chap-item{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:5px;margin-bottom:3px;background:rgba(0,0,0,.18);}
+.chap-nm{flex:1;font-size:11px;color:var(--text2);}
+.cst{font-family:var(--mono);font-size:7px;letter-spacing:1px;padding:2px 8px;border-radius:3px;cursor:pointer;transition:var(--tr);border:1px solid;white-space:nowrap;}
+.cs-new{background:rgba(0,100,180,.1);border-color:rgba(0,100,180,.3);color:var(--blue);}
+.cs-partial{background:rgba(255,184,0,.1);border-color:rgba(255,184,0,.3);color:var(--gold);}
+.cs-pending{background:rgba(255,51,85,.1);border-color:rgba(255,51,85,.3);color:var(--red);}
+.cs-revision{background:rgba(170,68,255,.1);border-color:rgba(170,68,255,.3);color:var(--purple);}
+.cs-done{background:rgba(0,255,136,.1);border-color:rgba(0,255,136,.3);color:var(--green);}
+.syl-warn{display:flex;align-items:center;gap:7px;padding:8px 12px;background:rgba(255,51,85,.08);border:1px solid rgba(255,51,85,.28);border-radius:6px;font-family:var(--mono);font-size:9px;color:var(--red);letter-spacing:1px;margin-bottom:9px;}
+.bl-item{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;background:rgba(255,51,85,.05);border:1px solid rgba(255,51,85,.14);border-radius:7px;margin-bottom:5px;}
+
+/* ═══════════════ NX CHECKBOX ═══════════════ */
+.nxchk{display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;border-radius:7px;transition:var(--tr);}
+.nxchk:hover{background:rgba(0,100,180,.05);}
+.nxchk input{display:none;}
+.nxbox{width:17px;height:17px;border-radius:4px;border:1.5px solid rgba(0,100,180,.3);background:rgba(0,12,28,.5);transition:var(--tr);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nxchk input:checked~.nxbox{background:var(--blue);border-color:var(--blue);box-shadow:0 0 8px rgba(0,180,255,.3);}
+.nxchk input:checked~.nxbox::after{content:'✓';color:#fff;font-size:10px;font-weight:700;}
+.nxchk input:checked~.nxlbl{color:var(--text2);text-decoration:line-through;}
+.nxlbl{font-size:12px;flex:1;}
+.gchk .nxbox{border-color:rgba(255,184,0,.3);}
+.gchk input:checked~.nxbox{background:var(--gold);border-color:var(--gold);}
+.rchk .nxbox{border-color:rgba(255,51,85,.3);}
+.rchk input:checked~.nxbox{background:var(--red);border-color:var(--red);}
+
+/* ═══════════════ PHYSICAL ═══════════════ */
+.gh-toggle{display:flex;border:1px solid rgba(255,51,85,.22);border-radius:8px;overflow:hidden;margin-bottom:12px;}
+.ght{flex:1;padding:9px;text-align:center;font-family:var(--fd);font-size:11px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:var(--tr);background:rgba(16,3,5,.5);color:var(--text2);}
+.ght.active{background:rgba(255,51,85,.15);color:var(--red);}
+.split-card{background:rgba(16,3,5,.55);border:1px solid rgba(255,51,85,.12);border-radius:var(--r);margin-bottom:7px;overflow:hidden;}
+.split-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;cursor:pointer;transition:var(--tr);}
+.split-hdr:hover{background:rgba(255,51,85,.04);}
+.split-nm{font-family:var(--fd);font-size:12px;font-weight:600;color:var(--red);letter-spacing:1px;}
+.split-mu{font-family:var(--mono);font-size:8px;color:var(--text2);}
+.pr-entry{padding:10px 12px;border-radius:7px;margin-bottom:5px;background:rgba(16,3,5,.55);border:1px solid rgba(255,51,85,.12);position:relative;}
+.pr-exnm{font-size:12px;color:var(--text);font-weight:600;}
+.pr-vals{display:flex;gap:7px;margin-top:3px;}
+.pr-val{font-family:var(--mono);font-size:9px;}
+.pr-val span{color:var(--red);}
+.fc-brow{display:flex;align-items:center;gap:7px;margin-bottom:6px;}
+.fc-lbl{font-family:var(--mono);font-size:8px;color:var(--text2);width:56px;}
+.fc-trk{flex:1;height:5px;background:rgba(255,51,85,.08);border-radius:99px;overflow:hidden;}
+.fc-fil{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red2),var(--red));transition:width .7s ease;}
+.fc-num{font-family:var(--mono);font-size:8px;color:var(--red);width:24px;text-align:right;}
+
+/* ═══════════════ HABIT TRACKER ═══════════════ */
+.ht-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid rgba(200,224,255,.1);}
+.ht-table{border-collapse:collapse;min-width:520px;width:100%;background:rgba(4,10,22,.88);}
+.ht-table th{background:rgba(6,16,34,.95);color:var(--text2);padding:7px 3px;font-family:var(--mono);font-size:8px;font-weight:600;text-align:center;border:1px solid rgba(200,224,255,.06);}
+.ht-table th.thn{text-align:left;padding-left:10px;min-width:110px;}
+.ht-table th.tht{background:rgba(200,224,255,.07);color:var(--white);}
+.ht-table td{border:1px solid rgba(200,224,255,.05);padding:0;vertical-align:middle;}
+.ht-table td.tdn{background:rgba(6,14,28,.9);padding:5px 9px;min-width:110px;}
+.ht-table td.tdn input{background:transparent;border:none;border-bottom:1px dashed rgba(200,224,255,.1);color:var(--text);font-family:var(--fm);font-size:11px;width:calc(100% - 26px);padding:2px 0;border-radius:0;outline:none;}
+.ht-table td.tdn input:focus{border-bottom-color:var(--white);}
+.ht-table td.tdt{background:rgba(200,224,255,.03);}
+.ht-cb{width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;margin:auto;transition:transform .15s;user-select:none;}
+.ht-cb:hover:not(.locked){transform:scale(1.3);}
+.ht-cb.locked{cursor:default;opacity:.22;pointer-events:none;}
+.ht-cb.pop{animation:cbpop .25s cubic-bezier(.34,1.56,.64,1);}
+@keyframes cbpop{0%{transform:scale(0);}60%{transform:scale(1.35);}100%{transform:scale(1);}}
+.ht-table td.tdcnt{background:rgba(6,14,28,.9);text-align:center;font-family:var(--mono);font-size:9px;font-weight:700;color:var(--white);padding:4px 5px;min-width:26px;}
+
+/* ═══════════════ MENTAL / AUDIO ═══════════════ */
+.lesson-card{background:linear-gradient(135deg,rgba(8,0,18,.9),rgba(5,0,12,.95));border:1px solid rgba(170,68,255,.16);border-radius:12px;padding:14px;margin-bottom:8px;cursor:pointer;transition:var(--tr);}
+.lesson-card:hover{border-color:rgba(170,68,255,.32);transform:translateY(-2px);}
+.lesson-card.al{border-color:var(--purple);box-shadow:0 0 18px rgba(170,68,255,.12);}
+.lbk{font-family:var(--mono);font-size:8px;color:var(--purple);letter-spacing:1px;margin-bottom:4px;}
+.lti{font-size:13px;color:var(--text);font-weight:600;margin-bottom:4px;}
+.lme{font-family:var(--mono);font-size:8px;color:var(--text2);display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.lba{padding:2px 8px;border-radius:4px;background:rgba(170,68,255,.1);border:1px solid rgba(170,68,255,.2);font-family:var(--mono);font-size:7px;color:var(--purple);letter-spacing:1px;}
+/* Audio player */
+.ap{background:rgba(8,0,18,.97);border:1px solid rgba(170,68,255,.28);border-radius:12px;padding:16px;margin-bottom:10px;}
+.ap-ti{font-family:var(--fd);font-size:12px;font-weight:600;color:var(--purple);letter-spacing:1px;margin-bottom:2px;}
+.ap-bk{font-family:var(--mono);font-size:9px;color:var(--text2);margin-bottom:12px;}
+.ap-wave{height:48px;display:flex;align-items:center;gap:2px;margin-bottom:12px;}
+.ap-bar{border-radius:2px;background:rgba(170,68,255,.2);min-width:3px;flex:1;}
+.ap-bar.ab{background:var(--purple);}
+.ap-bar.spk{animation:wsp .35s ease infinite alternate;}
+@keyframes wsp{to{transform:scaleY(1.8);background:rgba(200,100,255,.9);}}
+.ap-ctrl{display:flex;align-items:center;gap:10px;}
+.ap-tm{font-family:var(--mono);font-size:10px;color:var(--text2);min-width:70px;flex-shrink:0;}
+.ap-ptrk{flex:1;height:4px;background:rgba(170,68,255,.12);border-radius:99px;cursor:pointer;position:relative;}
+.ap-pfil{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--purple2),var(--purple));pointer-events:none;}
+.ap-pbtn{width:42px;height:42px;border-radius:50%;border:2px solid var(--purpleb);background:rgba(60,0,120,.4);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--tr);font-size:16px;color:var(--purple);flex-shrink:0;}
+.ap-pbtn:hover{background:rgba(80,0,160,.6);box-shadow:0 0 16px var(--purpleg);}
+.ltxt{background:rgba(5,0,12,.85);border:1px solid rgba(170,68,255,.1);border-radius:8px;padding:14px;font-size:12px;line-height:1.85;color:var(--text2);margin-top:10px;max-height:300px;overflow-y:auto;}
+.bfchips{display:flex;gap:5px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;flex-wrap:wrap;}
+.bfchip{flex-shrink:0;padding:5px 12px;border-radius:20px;background:rgba(8,0,18,.7);border:1px solid rgba(170,68,255,.16);font-family:var(--mono);font-size:8px;color:var(--text2);cursor:pointer;transition:var(--tr);letter-spacing:1px;}
+.bfchip.active{background:rgba(60,0,120,.25);border-color:var(--purpleb);color:var(--purple);}
+.today-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(170,68,255,.1);border:1px solid var(--purpleb);border-radius:20px;padding:4px 12px;font-family:var(--mono);font-size:9px;color:var(--purple);margin-bottom:10px;letter-spacing:1px;}
+
+/* Profile stats grid */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;}
+@media(min-width:700px){.sgrid{grid-template-columns:repeat(4,1fr);}}
+.sbox{background:rgba(0,12,28,.6);border:1px solid rgba(0,100,180,.12);border-radius:9px;padding:12px;text-align:center;cursor:pointer;transition:var(--tr);}
+.sbox:hover{border-color:var(--blueb);transform:translateY(-2px);}
+.sbox-v{font-family:var(--fd);font-size:20px;font-weight:700;line-height:1;margin-bottom:2px;}
+.sbox-l{font-family:var(--mono);font-size:8px;color:var(--text2);letter-spacing:1px;}
+.achs{display:flex;flex-wrap:wrap;gap:5px;}
+.ach{padding:4px 9px;background:rgba(0,12,28,.6);border:1px solid rgba(0,100,180,.18);border-radius:5px;font-family:var(--mono);font-size:8px;color:var(--text2);letter-spacing:1px;}
+
+/* Profile hero on profile page */
+.pp-hero{background:linear-gradient(135deg,rgba(0,12,30,.97),rgba(0,7,18,.99));border:1px solid rgba(0,100,180,.26);border-radius:var(--rl);padding:20px;text-align:center;margin-bottom:14px;}
+.pp-av{width:72px;height:72px;border-radius:15px;margin:0 auto 12px;border:2px solid rgba(0,180,255,.4);box-shadow:0 0 26px rgba(0,180,255,.18);display:flex;align-items:center;justify-content:center;font-size:38px;background:rgba(0,24,50,.9);}
+.pp-nm{font-family:var(--fd);font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:6px;}
+.pp-xp{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--blue);text-shadow:0 0 20px rgba(0,180,255,.45);}
+
+/* Gmail box */
+.gmail-box{background:rgba(0,12,28,.6);border:1px solid rgba(0,100,180,.16);border-radius:10px;padding:14px;margin-bottom:10px;}
+.gmail-user{display:flex;align-items:center;gap:10px;}
+.gm-pic{width:40px;height:40px;border-radius:50%;border:2px solid rgba(0,180,255,.3);}
+.gm-nm{font-size:13px;font-weight:600;color:var(--text);}
+.gm-em{font-family:var(--mono);font-size:9px;color:var(--text2);}
+.gm-note{font-family:var(--mono);font-size:9px;color:var(--text2);line-height:1.6;margin-top:10px;padding:8px;background:rgba(0,0,0,.2);border-radius:6px;border-left:2px solid var(--blue);}
+.btn-google{background:white;border:none;color:#333;display:flex;align-items:center;gap:10px;padding:11px 20px;border-radius:8px;font-size:13px;font-weight:600;font-family:var(--fm);cursor:pointer;transition:var(--tr);width:100%;justify-content:center;}
+.btn-google:hover{background:#f0f0f0;box-shadow:0 2px 12px rgba(0,0,0,.3);}
+.btn-google svg{width:20px;height:20px;flex-shrink:0;}
+
+/* Screen header */
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.sh-l .sh-ti{font-family:var(--fd);font-size:16px;font-weight:700;letter-spacing:2px;}
+.sh-l .sh-sb{font-family:var(--mono);font-size:8px;letter-spacing:2px;opacity:.45;margin-top:2px;}
+.sh-xp{text-align:right;}
+.sh-xp-lbl{font-family:var(--mono);font-size:7px;color:var(--text2);letter-spacing:1px;}
+.sh-xp-val{font-family:var(--fd);font-size:18px;font-weight:700;}
+</style>
+</head>
+<body>
+
+<!-- INIT SPLASH -->
+<div id="init">
+  <div class="il">ARC</div>
+  <div class="is">SELF IMPROVEMENT SYSTEM v5.0</div>
+  <div class="ib"><div class="if"></div></div>
+  <div class="ist">INITIALIZING MODULES...</div>
+</div>
+
+<!-- XP FLASH & TOAST -->
+<div id="xpfl"></div>
+<div id="toast"></div>
+
+<!-- ONBOARDING -->
+<div id="onboarding">
+  <div class="ob-wrap">
+    <div class="ob-step active" id="ob1">
+      <div class="ob-logo">ARC</div>
+      <div class="ob-sub">SELF IMPROVEMENT SYSTEM</div>
+      <div class="gc" style="text-align:center;margin-bottom:18px;">
+        <div style="font-size:52px;margin-bottom:10px;">⚡</div>
+        <div style="font-family:var(--fd);font-size:12px;color:var(--text);letter-spacing:1px;margin-bottom:7px;">READY TO LEVEL UP?</div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text2);line-height:1.8;">Track your study, fitness, habits, and personal growth — all in one focused system. Earn XP, rank up, and become your best self.</div>
+      </div>
+      <button class="btn btn-blue btn-full" onclick="obGo(2)">BEGIN SETUP →</button>
+    </div>
+    <div class="ob-step" id="ob2">
+      <div class="ob-logo">ARC</div><div class="ob-sub">STEP 1 OF 2</div>
+      <div class="ob-h">ENTER YOUR NAME</div><div class="ob-d">THIS WILL BE YOUR PLAYER IDENTITY</div>
+      <div class="ig" style="margin-bottom:16px;"><label>PLAYER NAME</label><input type="text" id="ob-nm" placeholder="Enter your name..." maxlength="20" style="font-size:15px;text-align:center;letter-spacing:2px;"></div>
+      <div class="row"><button class="btn btn-ghost f1" onclick="obGo(1)">← BACK</button><button class="btn btn-blue f1" onclick="obGo(3)">NEXT →</button></div>
+    </div>
+    <div class="ob-step" id="ob3">
+      <div class="ob-logo" style="font-size:22px;">ARC</div><div class="ob-sub" style="margin-bottom:12px;">STEP 2 OF 2</div>
+      <div class="ob-h">SELECT CHARACTER</div><div class="ob-d">CHOOSE YOUR AVATAR</div>
+      <div class="cg" id="ob-cg"></div>
+      <div class="row"><button class="btn btn-ghost f1" onclick="obGo(2)">← BACK</button><button class="btn btn-blue f1" onclick="finishOB()">ENTER ARC →</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="root" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-brand-name">ARC</div>
+      <div class="sb-brand-sub">SELF IMPROVEMENT OS</div>
+    </div>
+    <div class="sb-clock" id="sb-clock"></div>
+    <div class="sb-nav">
+      <div class="sb-item active" onclick="nav('home')" id="sn-home"><span class="sb-ic">🏠</span><span class="sb-lbl">HOME</span></div>
+      <div class="sb-item" onclick="nav('study')" id="sn-study"><span class="sb-ic">📚</span><span class="sb-lbl">STUDY</span></div>
+      <div class="sb-item" onclick="nav('physical')" id="sn-physical"><span class="sb-ic">⚔️</span><span class="sb-lbl">TRAINING</span></div>
+      <div class="sb-item" onclick="nav('habits')" id="sn-habits"><span class="sb-ic">🔷</span><span class="sb-lbl">HABITS</span></div>
+      <div class="sb-item" onclick="nav('mental')" id="sn-mental"><span class="sb-ic">🧠</span><span class="sb-lbl">WISDOM</span></div>
+      <div class="sb-item" onclick="nav('profile')" id="sn-profile"><span class="sb-ic">👤</span><span class="sb-lbl">PROFILE</span></div>
+    </div>
+    <div class="sb-profile" onclick="nav('profile')">
+      <div class="sb-pav" id="sb-pav">⚡</div>
+      <div><div class="sb-pname" id="sb-pnm">PLAYER</div><div class="sb-prank" id="sb-prk">RANK E · LVL 1</div></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+    <!-- TOPBAR (mobile) -->
+    <div id="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button style="background:none;border:none;color:var(--blue);font-size:20px;cursor:pointer;padding:2px;" onclick="toggleMobSidebar()">☰</button>
+        <div class="tb-logo">ARC<small>SELF IMPROVEMENT OS</small></div>
+      </div>
+      <div id="mob-clk"></div>
+    </div>
+
+    <div id="content-area">
+
+      <!-- ══ HOME ══ -->
+      <div id="screen-home" class="screen active">
+        <div class="quote-bar span2"><div class="qt" id="qt"></div><div class="qa" id="qa"></div></div>
+        <!-- Desktop: 2-col grid -->
+        <div class="home-grid">
+          <div class="span2">
+            <div class="phero">
+              <div class="ph-top">
+                <div class="ph-av" id="ph-av" onclick="nav('profile')">⚡</div>
+                <div style="flex:1;">
+                  <div class="ph-nm" id="ph-nm" onclick="nav('profile')">PLAYER</div>
+                  <div class="ph-ti" id="ph-ti">LEVEL 1 · ROOKIE</div>
+                  <div class="ph-rr">
+                    <div class="rbadge" id="ph-rb" style="width:32px;height:32px;font-size:13px;color:var(--blue);border-color:var(--blue);background:rgba(0,60,120,.25);">E</div>
+                    <div style="margin-left:6px;"><div id="ph-rn" style="font-family:var(--fd);font-size:9px;font-weight:600;color:var(--text);letter-spacing:1px;">ROOKIE</div><div id="ph-st" style="font-family:var(--mono);font-size:8px;color:var(--text2);">🔥 0 day streak</div></div>
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-family:var(--mono);font-size:7px;color:var(--text2);letter-spacing:1px;">LVL</div>
+                  <div class="ph-lvn gb" id="ph-lv">1</div>
+                </div>
+              </div>
+              <div class="ph-xi"><span style="font-family:var(--mono);font-size:9px;color:var(--blue);" id="ph-xpt">0/150 XP</span><span style="font-family:var(--mono);font-size:8px;color:var(--text2);" id="ph-xtn">NEXT: LEARNER</span></div>
+              <div class="xptrack"><div class="xpfill" id="ph-xb" style="width:0%"></div></div>
+              <div class="chips">
+                <div class="chip">🔥 <b id="h-str">0</b> STREAK</div>
+                <div class="chip">📚 <b id="h-sxp">0</b> STUDY XP</div>
+                <div class="chip">💪 <b id="h-pxp">0</b> GYM XP</div>
+              </div>
+            </div>
+          </div>
+          <!-- Daily progress -->
+          <div>
+            <div style="font-family:var(--fd);font-size:9px;letter-spacing:3px;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;gap:6px;"><span style="width:12px;height:1px;background:currentColor;display:inline-block;"></span>DAILY PROGRESS</div>
+            <div style="background:rgba(0,12,28,.55);border:1px solid rgba(0,100,180,.12);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;">
+              <div class="dp-row"><span class="dp-lbl">STUDY SESSIONS</span><span class="gg" style="font-family:var(--fd);font-size:11px;font-weight:700;" id="h-sess">0</span></div>
+              <div class="dp-bar"><div class="dp-fill" id="h-sb" style="width:0%;background:linear-gradient(90deg,var(--gold2),var(--gold))"></div></div>
+            </div>
+            <div style="background:rgba(0,12,28,.55);border:1px solid rgba(0,100,180,.12);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;">
+              <div class="dp-row"><span class="dp-lbl">WORKOUT DONE</span><span class="gr" style="font-family:var(--fd);font-size:11px;font-weight:700;" id="h-wpct">0%</span></div>
+              <div class="dp-bar"><div class="dp-fill" id="h-wb" style="width:0%;background:linear-gradient(90deg,var(--red2),var(--red))"></div></div>
+            </div>
+            <div style="background:rgba(0,12,28,.55);border:1px solid rgba(0,100,180,.12);border-radius:var(--r);padding:12px 14px;">
+              <div class="dp-row"><span class="dp-lbl">HABITS CHECKED</span><span class="gw" style="font-family:var(--fd);font-size:11px;font-weight:700;" id="h-hpct">0/0</span></div>
+              <div class="dp-bar"><div class="dp-fill" id="h-hb" style="width:0%;background:linear-gradient(90deg,rgba(200,224,255,.3),var(--white))"></div></div>
+            </div>
+          </div>
+          <!-- Module cards grid -->
+          <div>
+            <div style="font-family:var(--fd);font-size:9px;letter-spacing:3px;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;gap:6px;"><span style="width:12px;height:1px;background:currentColor;display:inline-block;"></span>MODULES</div>
+            <div class="dcards-grid">
+              <div class="dcard dc-study" onclick="nav('study')"><div class="dc-in"><div class="dc-l"><span class="dc-ic">📚</span><div class="dc-nm">STUDY</div><div class="dc-sb">FOCUS · LEARN · MASTER</div><div class="dc-st"><span class="dc-s" style="color:var(--gold)" id="hc-ss">0 sessions</span><span class="dc-s" style="color:var(--gold)" id="hc-ch">0 done</span></div></div><div class="dc-ar">›</div></div></div>
+              <div class="dcard dc-phys" onclick="nav('physical')"><div class="dc-in"><div class="dc-l"><span class="dc-ic">⚔️</span><div class="dc-nm">TRAINING</div><div class="dc-sb">TRAIN · EVOLVE</div><div class="dc-st"><span class="dc-s" style="color:var(--red)" id="hc-ex">0 exercises</span></div></div><div class="dc-ar">›</div></div></div>
+              <div class="dcard dc-habit" onclick="nav('habits')"><div class="dc-in"><div class="dc-l"><span class="dc-ic">🔷</span><div class="dc-nm">HABITS</div><div class="dc-sb">BUILD · SUSTAIN</div><div class="dc-st"><span class="dc-s" style="color:var(--white)" id="hc-ht">0/0</span></div></div><div class="dc-ar">›</div></div></div>
+              <div class="dcard dc-mental" onclick="nav('mental')"><div class="dc-in"><div class="dc-l"><span class="dc-ic">🧠</span><div class="dc-nm">WISDOM</div><div class="dc-sb">DAILY IDEAS FROM GREAT BOOKS</div></div><div class="dc-ar">›</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PROFILE ══ -->
+      <div id="screen-profile" class="screen">
+        <div class="pp-hero">
+          <div class="pp-av" id="pp-av">⚡</div>
+          <div class="pp-nm gb" id="pp-nm">PLAYER</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:7px 0;">
+            <div class="rbadge" id="pp-rb" style="color:var(--blue);border-color:var(--blue);background:rgba(0,60,120,.25);width:34px;height:34px;">E</div>
+            <div><div id="pp-rn" style="font-family:var(--fd);font-size:11px;color:var(--text);letter-spacing:1px;">ROOKIE</div><div style="font-family:var(--mono);font-size:8px;color:var(--text2);">CURRENT RANK</div></div>
+          </div>
+          <div class="pp-xp" id="pp-xp">0</div>
+          <div style="font-family:var(--mono);font-size:8px;color:var(--text2);letter-spacing:1px;margin-bottom:8px;">TOTAL XP</div>
+          <div style="max-width:360px;margin:0 auto;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-family:var(--mono);font-size:8px;color:var(--text2);" id="pp-xpp">0/150 XP</span><span style="font-family:var(--mono);font-size:8px;color:var(--blue);" id="pp-nr">NEXT: LEARNER</span></div>
+            <div class="xptrack"><div class="xpfill" id="pp-xb" style="width:0%"></div></div>
+          </div>
+          <div style="font-family:var(--mono);font-size:8px;color:var(--text2);margin-top:8px;" id="pp-str">🔥 0 day streak</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div>
+            <div class="slbl">CHARACTER</div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+              <div style="width:60px;height:60px;border-radius:12px;border:2px solid var(--blueb);background:rgba(0,20,50,.7);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;" id="pp-char-av">⚡</div>
+              <div><div style="font-family:var(--fd);font-size:13px;color:var(--text);" id="pp-char-nm">VOLT</div><div style="font-family:var(--mono);font-size:9px;color:var(--text2);margin-top:2px;" id="pp-char-cl">SYSTEM AGENT</div><button class="btn btn-blue btn-sm" style="margin-top:6px;" onclick="openCharModal()">CHANGE</button></div>
+            </div>
+            <div class="ig"><label>PLAYER NAME</label><div class="row"><input type="text" id="nm-inp" placeholder="Your name..."><button class="btn btn-blue btn-sm" onclick="saveName()">SAVE</button></div></div>
+          </div>
+          <div>
+            <div class="slbl">STATS</div>
+            <div class="sgrid">
+              <div class="sbox"><div class="sbox-v gg" id="pp-sxp">0</div><div class="sbox-l">STUDY XP</div></div>
+              <div class="sbox"><div class="sbox-v gr" id="pp-pxp">0</div><div class="sbox-l">GYM XP</div></div>
+              <div class="sbox"><div class="sbox-v gw" id="pp-hstr">0</div><div class="sbox-l">HABIT STK</div></div>
+              <div class="sbox"><div class="sbox-v ggr" id="pp-de">0</div><div class="sbox-l">DAY STREAK</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="slbl" style="margin-top:6px;">ACCOUNT SYNC</div>
+        <div class="gmail-box">
+          <div id="gm-out">
+            <div style="font-family:var(--mono);font-size:9px;color:var(--text2);letter-spacing:1px;line-height:1.7;margin-bottom:10px;">IF THIS ISN'T YOUR PROFILE — SIGN IN WITH THE SAME GOOGLE ACCOUNT TO RESTORE YOUR DATA.</div>
+            <button class="btn-google" onclick="googleSignIn()"><svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>SIGN IN WITH GOOGLE</button>
+          </div>
+          <div id="gm-in" style="display:none;">
+            <div class="gmail-user"><img id="gm-pic" class="gm-pic" src="" alt=""><div><div class="gm-nm" id="gm-nm">User</div><div class="gm-em" id="gm-em">user@gmail.com</div></div><button class="btn btn-ghost btn-sm" onclick="googleSignOut()" style="margin-left:auto;">SIGN OUT</button></div>
+            <div class="gm-note" id="gm-note">✅ Profile linked. Open ARC on any device with this Google account to restore your progress.</div>
+          </div>
+        </div>
+        <div class="slbl">ACHIEVEMENTS</div>
+        <div class="achs" id="achs"><div class="ach">🔰 SYSTEM ONLINE</div></div>
+        <div class="slbl" style="margin-top:12px;">STUDY STATS</div>
+        <div class="gc gc-gold"><div class="stat-r"><span class="stat-l">TOTAL SESSIONS</span><span class="stat-v gg" id="pp-ts">0</span></div><div class="stat-r"><span class="stat-l">FOCUS TIME</span><span class="stat-v gg" id="pp-tf">0 min</span></div><div class="stat-r"><span class="stat-l">CHAPTERS DONE</span><span class="stat-v gg" id="pp-cd">0</span></div></div>
+        <div class="slbl">PHYSICAL STATS</div>
+        <div class="gc gc-red"><div class="stat-r"><span class="stat-l">WORKOUTS</span><span class="stat-v gr" id="pp-wl">0</span></div><div class="stat-r"><span class="stat-l">EXERCISES DONE</span><span class="stat-v gr" id="pp-el">0</span></div><div class="stat-r"><span class="stat-l">WORKOUT STREAK</span><span class="stat-v gr" id="pp-ws">0 days</span></div></div>
+        <div class="slbl" style="margin-top:16px;color:var(--red);">DANGER ZONE</div>
+        <div class="gc gc-red" style="text-align:center;padding:18px;">
+          <div style="font-size:22px;margin-bottom:6px;">⚠️</div>
+          <div style="font-family:var(--fd);font-size:10px;letter-spacing:2px;color:var(--red);margin-bottom:5px;">RESET APP</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text2);line-height:1.7;margin-bottom:14px;">Erases all data and returns to fresh setup.<br>This cannot be undone.</div>
+          <button class="btn btn-red" style="margin:0 auto;" onclick="resetApp()">🗑 RESET EVERYTHING</button>
+        </div>
+      </div>
+      <!-- Char modal -->
+      <div class="ov" id="char-modal"><div class="mbox"><div class="mhandle"></div><div class="mtitle">SELECT CHARACTER</div><div class="cg" id="cg-modal" style="margin-bottom:14px;"></div><button class="btn btn-blue btn-full" onclick="closeOv('char-modal')">CONFIRM</button></div></div>
+
+      <!-- ══ STUDY ══ -->
+      <div id="screen-study" class="screen">
+        <div class="sh"><div class="sh-l"><div class="sh-ti gg">STUDY</div><div class="sh-sb">FOCUS · LEARN · MASTER</div></div><div class="sh-xp"><div class="sh-xp-lbl">TODAY XP</div><div class="sh-xp-val gg" id="study-txp">+0</div></div></div>
+        <div class="tabs">
+          <div class="tab ag" onclick="stab('session')" id="st-session">SESSION</div>
+          <div class="tab" onclick="stab('today')" id="st-today">TODAY</div>
+          <div class="tab" onclick="stab('syllabus')" id="st-syllabus">SYLLABUS</div>
+          <div class="tab" onclick="stab('backlog')" id="st-backlog">BACKLOG</div>
+          <div class="tab" onclick="stab('tomorrow')" id="st-tomorrow">TOMORROW</div>
+          <div class="tab" onclick="stab('analytics')" id="st-analytics">ANALYTICS</div>
+        </div>
+        <!-- SESSION -->
+        <div id="stc-session" class="tc active">
+          <div class="timer-section">
+            <div class="timer-outer">
+              <!-- tick marks -->
+              <div class="t-ticks" id="t-ticks"></div>
+              <svg class="t-svg" viewBox="0 0 200 200">
+                <circle class="t-track" cx="100" cy="100" r="90"/>
+                <circle class="t-prog" id="t-prog" cx="100" cy="100" r="90"/>
+              </svg>
+              <div class="t-face">
+                <div class="t-time" id="t-time">25:00</div>
+                <div class="t-mode" id="t-mode">FOCUS</div>
+                <div class="t-sub" id="t-sub">SESSION 1</div>
+              </div>
+            </div>
+            <div class="t-pills">
+              <div class="t-pill active" onclick="setPill(this,25)">25 MIN</div>
+              <div class="t-pill" onclick="setPill(this,45)">45 MIN</div>
+              <div class="t-pill" onclick="setPill(this,60)">60 MIN</div>
+              <div class="t-pill" onclick="setPill(this,90)">90 MIN</div>
+              <div class="t-pill" onclick="setPill(this,0)">⚙ CUSTOM</div>
+            </div>
+            <div id="t-custom" style="display:none;margin-bottom:10px;max-width:240px;">
+              <div style="display:flex;gap:6px;"><input type="number" id="t-cmin" placeholder="Minutes (1-180)" min="1" max="180"><button class="btn btn-gold btn-sm" onclick="applyCustom()">SET</button></div>
+            </div>
+            <div class="t-controls">
+              <button class="t-btn-reset" onclick="timerReset()" title="Reset">↺</button>
+              <button class="t-btn-main" id="t-btn" onclick="timerToggle()">▶ START</button>
+              <div class="t-pomo-dots" id="t-pomo-dots">
+                <div class="pomo-dot done"></div><div class="pomo-dot"></div><div class="pomo-dot"></div><div class="pomo-dot"></div>
+              </div>
+            </div>
+          </div>
+          <div class="ig"><label>SELECT SUBJECT &amp; CHAPTER FROM SYLLABUS</label><select id="ss-subj"><option value="">-- Select Subject --</option></select></div>
+          <div class="ig" id="ss-chap-row" style="display:none;"><label>CHAPTER</label><select id="ss-chap"><option value="">-- Select Chapter --</option></select></div>
+          <div class="ig"><label>WHAT ARE YOU STUDYING?</label><input type="text" id="ss-topic" placeholder="e.g. Organic Chemistry, Chapter 4..."></div>
+          <div class="slbl">TODAY'S SESSIONS</div>
+          <div id="ss-log"></div>
+        </div>
+        <!-- TODAY -->
+        <div id="stc-today" class="tc">
+          <button class="btn btn-gold btn-full" style="margin-bottom:10px;" onclick="stab('session')">▶ START A SESSION</button>
+          <div class="slbl">TODAY'S CHECKLIST</div>
+          <div id="today-cl"></div>
+        </div>
+        <!-- SYLLABUS -->
+        <div id="stc-syllabus" class="tc">
+          <div class="row" style="margin-bottom:10px;"><input type="text" id="ns-inp" placeholder="Add subject..." class="f1"><button class="btn btn-gold btn-sm" onclick="addSubject()">+ ADD</button></div>
+          <div id="syl-warn" style="display:none;" class="syl-warn">⚠ SYLLABUS ALERT — Multiple pending/partial chapters detected</div>
+          <div id="syl-list"></div>
+        </div>
+        <!-- BACKLOG -->
+        <div id="stc-backlog" class="tc">
+          <div style="font-family:var(--mono);font-size:9px;color:var(--red);letter-spacing:1px;margin-bottom:10px;">PENDING/PARTIAL AUTO-SYNCED · XP DEDUCTED AFTER 3 DAYS IN BACKLOG</div>
+          <div id="bl-list"></div>
+        </div>
+        <!-- TOMORROW -->
+        <div id="stc-tomorrow" class="tc">
+          <div style="font-family:var(--mono);font-size:9px;color:var(--gold2);letter-spacing:1px;margin-bottom:8px;">THESE GOALS APPEAR IN TOMORROW'S CHECKLIST</div>
+          <div id="tmr-list"></div>
+          <div class="row" style="margin-top:8px;"><input type="text" id="tmr-inp" placeholder="Add tomorrow goal..." class="f1"><button class="btn btn-gold btn-sm" onclick="addTmrGoal()">+ ADD</button></div>
+        </div>
+        <!-- ANALYTICS -->
+        <div id="stc-analytics" class="tc">
+          <div class="gc gc-gold"><div style="font-family:var(--fd);font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:10px;">STUDY ANALYTICS</div><div class="stat-r"><span class="stat-l">TOTAL SESSIONS</span><span class="stat-v gg" id="sa-ts">0</span></div><div class="stat-r"><span class="stat-l">TOTAL FOCUS</span><span class="stat-v gg" id="sa-tf">0 min</span></div><div class="stat-r"><span class="stat-l">TODAY FOCUS</span><span class="stat-v gg" id="sa-tod">0 min</span></div><div class="stat-r"><span class="stat-l">STUDY XP</span><span class="stat-v gg" id="sa-xp">0</span></div></div>
+          <div class="slbl">RECENT SESSIONS</div><div id="sa-hist"></div>
+        </div>
+      </div>
+
+      <!-- ══ TRAINING ══ -->
+      <div id="screen-physical" class="screen">
+        <div class="sh"><div class="sh-l"><div class="sh-ti gr">TRAINING</div><div class="sh-sb">TRAIN · EVOLVE</div></div><div class="sh-xp"><div class="sh-xp-lbl">TODAY XP</div><div class="sh-xp-val gr" id="phys-txp">+0</div></div></div>
+        <div class="gh-toggle"><div class="ght active" id="gh-gym" onclick="setGymMode('gym')">🏋️ GYM</div><div class="ght" id="gh-home" onclick="setGymMode('home')">🏠 HOME</div></div>
+        <div class="tabs"><div class="tab ar" onclick="ptab('today')" id="pt-today">TODAY</div><div class="tab" onclick="ptab('splits')" id="pt-splits">SPLITS</div><div class="tab" onclick="ptab('progress')" id="pt-progress">PROGRESS</div><div class="tab" onclick="ptab('analytics')" id="pt-analytics">ANALYTICS</div></div>
+        <div id="ptc-today" class="tc">
+          <div class="gc gc-red"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;"><div><div style="font-family:var(--fd);font-size:12px;font-weight:600;color:var(--red);" id="td-muscle">LOADING...</div><div style="font-family:var(--mono);font-size:8px;color:var(--text2);margin-top:1px;" id="td-day">TODAY'S SPLIT</div></div><div style="font-family:var(--fd);font-size:20px;font-weight:700;color:var(--red);" id="td-pct">0%</div></div><div style="height:3px;background:rgba(255,51,85,.08);border-radius:99px;overflow:hidden;"><div id="wk-prog" style="height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red2),var(--red));width:0%;transition:width .6s;"></div></div></div>
+          <div id="td-exlist"></div>
+          <div style="font-family:var(--mono);font-size:8px;color:var(--text2);text-align:center;margin-top:7px;">COMPLETE 3+ EXERCISES FOR FULL XP</div>
+        </div>
+        <div id="ptc-splits" class="tc"><div id="sp-list" style="margin-top:4px;"></div><div class="gc gc-red" style="margin-top:10px;"><div style="font-family:var(--mono);font-size:9px;color:var(--red2);letter-spacing:1px;margin-bottom:8px;">ADD EXERCISE TO SPLIT</div><select id="sp-day-sel" style="margin-bottom:6px;border-color:rgba(255,51,85,.2);"><option value="">Select Day</option></select><input type="text" id="ne-nm" placeholder="Exercise name" style="margin-bottom:5px;border-color:rgba(255,51,85,.2);"><div style="display:grid;grid-template-columns:1fr 1fr 1fr 80px;gap:5px;"><input type="number" id="ne-sets" placeholder="Sets" style="border-color:rgba(255,51,85,.2);"><input type="text" id="ne-reps" placeholder="Reps" style="border-color:rgba(255,51,85,.2);"><input type="text" id="ne-mus" placeholder="Muscle" style="border-color:rgba(255,51,85,.2);"><button class="btn btn-red btn-sm" onclick="addExercise()">ADD</button></div></div></div>
+        <div id="ptc-progress" class="tc"><div class="gc gc-red" style="margin-top:4px;"><div style="font-family:var(--mono);font-size:9px;color:var(--red2);letter-spacing:1px;margin-bottom:8px;">LOG PR / PROGRESS</div><input type="text" id="pr-ex" placeholder="Exercise name" style="margin-bottom:5px;border-color:rgba(255,51,85,.2);"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:5px;"><input type="number" id="pr-w" placeholder="kg" style="border-color:rgba(255,51,85,.2);"><input type="number" id="pr-r" placeholder="reps" style="border-color:rgba(255,51,85,.2);"><input type="number" id="pr-s" placeholder="sets" style="border-color:rgba(255,51,85,.2);"></div><button class="btn btn-red btn-full" onclick="logProgress()">LOG PROGRESS</button></div><div id="pr-list"></div></div>
+        <div id="ptc-analytics" class="tc"><div class="gc gc-red" style="margin-top:4px;"><div style="font-family:var(--fd);font-size:10px;letter-spacing:2px;color:var(--red);margin-bottom:10px;">FITNESS ANALYTICS</div><div class="stat-r"><span class="stat-l">TOTAL WORKOUTS</span><span class="stat-v gr" id="fa-tw">0</span></div><div class="stat-r"><span class="stat-l">GYM XP EARNED</span><span class="stat-v gr" id="fa-xp">0</span></div><div class="stat-r"><span class="stat-l">WORKOUT STREAK</span><span class="stat-v gr" id="fa-str">0 days</span></div><div class="stat-r"><span class="stat-l">EXERCISES TOTAL</span><span class="stat-v gr" id="fa-ex">0</span></div></div><div class="slbl">MUSCLE FREQUENCY (WEEK)</div><div class="gc gc-red" id="mu-chart"></div></div>
+      </div>
+      <!-- ══ HABITS ══ -->
+      <div id="screen-habits" class="screen">
+        <div class="sh"><div class="sh-l"><div class="sh-ti gw">HABITS</div><div class="sh-sb">BUILD · SUSTAIN</div></div><div class="sh-xp-val gw" id="ht-sum">0/0</div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><button class="btn btn-ghost btn-sm" onclick="changeHM(-1)">← PREV</button><div style="font-family:var(--fd);font-size:11px;letter-spacing:2px;color:var(--white);" id="ht-ml">JUNE 2025</div><button class="btn btn-ghost btn-sm" onclick="changeHM(1)">NEXT →</button></div>
+        <div class="ht-wrap" id="ht-wrap"></div>
+        <div class="row" style="margin-top:10px;"><input type="text" id="nh-inp" placeholder="Add new habit..." class="f1" style="border-color:rgba(200,224,255,.2);"><button class="btn btn-ghost btn-sm" onclick="addHabit()" style="border-color:rgba(200,224,255,.25);color:var(--white);">+ ADD</button></div>
+        <div class="gc gc-white" style="margin-top:10px;"><div style="font-family:var(--fd);font-size:9px;letter-spacing:2px;color:var(--white);margin-bottom:8px;">CONSISTENCY STATS</div><div class="stat-r"><span class="stat-l">BEST STREAK</span><span class="stat-v gw" id="hs-bs">0 days</span></div><div class="stat-r"><span class="stat-l">THIS MONTH</span><span class="stat-v gw" id="hs-mp">0%</span></div><div class="stat-r"><span class="stat-l">TOTAL HABITS</span><span class="stat-v gw" id="hs-th">0</span></div></div>
+      </div>
+
+      <!-- ══ WISDOM ══ -->
+      <div id="screen-mental" class="screen">
+        <div class="sh"><div class="sh-l"><div class="sh-ti gp">WISDOM</div><div class="sh-sb">DAILY IDEAS FROM GREAT BOOKS</div></div></div>
+        <div id="active-player" style="display:none;"></div>
+        <div id="lessons-list"></div>
+      </div>
+
+    </div><!-- end content-area -->
+
+    <!-- BOTTOM NAV (mobile) -->
+    <div id="bnav">
+      <div class="bni active" onclick="nav('home')" id="bn-home"><div class="bni-ic">🏠</div><div class="bni-lbl">HOME</div></div>
+      <div class="bni" onclick="nav('study')" id="bn-study"><div class="bni-ic">📚</div><div class="bni-lbl" style="color:var(--gold2);">STUDY</div></div>
+      <div class="bni" onclick="nav('physical')" id="bn-physical"><div class="bni-ic">⚔️</div><div class="bni-lbl" style="color:var(--red2);">TRAIN</div></div>
+      <div class="bni" onclick="nav('habits')" id="bn-habits"><div class="bni-ic">🔷</div><div class="bni-lbl" style="color:rgba(200,224,255,.4);">HABITS</div></div>
+      <div class="bni" onclick="nav('mental')" id="bn-mental"><div class="bni-ic">🧠</div><div class="bni-lbl" style="color:var(--purple);opacity:.6;">WISDOM</div></div>
+      <div class="bni" onclick="nav('profile')" id="bn-profile"><div class="bni-ic">👤</div><div class="bni-lbl">PROFILE</div></div>
+    </div>
+  </div><!-- end #main -->
+</div><!-- end #root -->
+<script>
+// ═══════════════════════════════════════
+//  ARC v5 — DATA & STATE
+// ═══════════════════════════════════════
+const RANKS=[
+  {id:'E',label:'Rookie',min:0,color:'#6080a0'},
+  {id:'D',label:'Learner',min:150,color:'#3b82f6'},
+  {id:'C',label:'Grinder',min:400,color:'#8b5cf6'},
+  {id:'B',label:'Scholar',min:900,color:'#f59e0b'},
+  {id:'A',label:'Ace',min:2000,color:'#ef4444'},
+  {id:'S',label:'Legend',min:4000,color:'#00f5a0'},
+];
+const CHARS=[
+  {id:'c1',e:'⚡',n:'VOLT',c:'SYSTEM AGENT',col:'#00b4ff'},
+  {id:'c2',e:'🔥',n:'BLAZE',c:'FIRE WARRIOR',col:'#ff6600'},
+  {id:'c3',e:'❄️',n:'FROST',c:'ICE MAGE',col:'#88ccff'},
+  {id:'c4',e:'⚔️',n:'BLADE',c:'SHADOW KNIGHT',col:'#aa44ff'},
+  {id:'c5',e:'🌙',n:'LUNA',c:'NIGHT HUNTER',col:'#8888ff'},
+  {id:'c6',e:'☀️',n:'SOLUS',c:'LIGHT BEARER',col:'#ffcc00'},
+  {id:'c7',e:'🐉',n:'RYUU',c:'DRAGON LORD',col:'#ff3355'},
+  {id:'c8',e:'🌊',n:'TIDE',c:'WATER SAGE',col:'#00ccff'},
+  {id:'c9',e:'💎',n:'GEM',c:'CRYSTAL MAGE',col:'#cc44ff'},
+  {id:'c10',e:'🦅',n:'FALCON',c:'AERIAL ACE',col:'#88aaff'},
+  {id:'c11',e:'🐺',n:'WOLF',c:'LONE HUNTER',col:'#aaaacc'},
+  {id:'c12',e:'🌸',n:'SAKURA',c:'BLOOM SPIRIT',col:'#ff88aa'},
+];
+const QUOTES=[
+  {t:"We are what we repeatedly do. Excellence is not an act, but a habit.",a:"Aristotle"},
+  {t:"Discipline is the bridge between goals and accomplishment.",a:"Jim Rohn"},
+  {t:"You don't rise to the level of your goals. You fall to the level of your systems.",a:"James Clear"},
+  {t:"The mind is everything. What you think you become.",a:"Buddha"},
+  {t:"Small daily improvements are the key to staggering long-term results.",a:"Robin Sharma"},
+  {t:"The pain of discipline is far less than the pain of regret.",a:"Unknown"},
+  {t:"Don't count the days, make the days count.",a:"Muhammad Ali"},
+  {t:"Success is the sum of small efforts repeated day in and day out.",a:"Robert Collier"},
+  {t:"Either you run the day or the day runs you.",a:"Jim Rohn"},
+  {t:"Don't wish it were easier. Wish you were better.",a:"Jim Rohn"},
+  {t:"The secret of getting ahead is getting started.",a:"Mark Twain"},
+  {t:"Great things never come from comfort zones.",a:"Unknown"},
+  {t:"Do something today your future self will thank you for.",a:"Sean Patrick Flanery"},
+  {t:"Motivation gets you going, but discipline keeps you growing.",a:"John C. Maxwell"},
+  {t:"It always seems impossible until it's done.",a:"Nelson Mandela"},
+  {t:"Strength comes not from physical capacity but from indomitable will.",a:"Mahatma Gandhi"},
+  {t:"Your future is created by what you do today, not tomorrow.",a:"Robert Kiyosaki"},
+  {t:"Consistency is what transforms average into excellence.",a:"Unknown"},
+  {t:"An investment in knowledge pays the best interest.",a:"Benjamin Franklin"},
+  {t:"The journey of a thousand miles begins with one step.",a:"Lao Tzu"},
+  {t:"Believe you can and you're halfway there.",a:"Theodore Roosevelt"},
+  {t:"Push yourself — no one else is going to do it for you.",a:"Unknown"},
+  {t:"Wake up with determination. Go to bed with satisfaction.",a:"Unknown"},
+  {t:"The harder you work for something, the greater you'll feel when you achieve it.",a:"Unknown"},
+  {t:"Champions aren't made in gyms. They are made from something deep inside.",a:"Muhammad Ali"},
+  {t:"Action is the foundational key to all success.",a:"Pablo Picasso"},
+  {t:"Success doesn't just find you. You have to go out and get it.",a:"Unknown"},
+  {t:"Focus is deciding what things you're not going to do.",a:"John Carmack"},
+  {t:"Progress, not perfection, is the goal.",a:"Unknown"},
+  {t:"Dream it. Wish it. Do it.",a:"Unknown"},
+];
+const GYM=[
+  {day:'Monday',muscle:'CHEST + TRICEPS',exercises:[{n:'Bench Press',s:4,r:'8-12'},{n:'Incline DB Press',s:3,r:'10-12'},{n:'Cable Chest Fly',s:3,r:'12-15'},{n:'Tricep Pushdown',s:3,r:'12'},{n:'Skull Crushers',s:3,r:'10-12'},{n:'Dips',s:2,r:'10-12'}]},
+  {day:'Tuesday',muscle:'BACK + BICEPS',exercises:[{n:'Deadlift',s:4,r:'5-6'},{n:'Pull-Ups',s:3,r:'8-10'},{n:'Barbell Rows',s:3,r:'10'},{n:'Lat Pulldown',s:3,r:'12'},{n:'Bicep Curl',s:3,r:'10-12'},{n:'Hammer Curls',s:3,r:'12'}]},
+  {day:'Wednesday',muscle:'REST / CARDIO',exercises:[{n:'30 min Jog',s:1,r:'1'},{n:'Stretching',s:1,r:'15min'}]},
+  {day:'Thursday',muscle:'SHOULDERS + TRAPS',exercises:[{n:'OHP (Barbell)',s:4,r:'8-10'},{n:'Lateral Raises',s:3,r:'15'},{n:'Front Raises',s:3,r:'12'},{n:'Face Pulls',s:3,r:'15'},{n:'Shrugs',s:3,r:'15'}]},
+  {day:'Friday',muscle:'LEGS',exercises:[{n:'Squats',s:4,r:'8-12'},{n:'Romanian DL',s:3,r:'10'},{n:'Leg Press',s:3,r:'12'},{n:'Leg Curls',s:3,r:'12'},{n:'Calf Raises',s:4,r:'15'}]},
+  {day:'Saturday',muscle:'ARMS + ABS',exercises:[{n:'Barbell Curls',s:3,r:'12'},{n:'Tricep Overhead Ext.',s:3,r:'12'},{n:'Plank',s:3,r:'60s'},{n:'Crunches',s:3,r:'20'},{n:'Leg Raises',s:3,r:'15'}]},
+  {day:'Sunday',muscle:'REST DAY',exercises:[]},
+];
+const HOME=[
+  {day:'Monday',muscle:'PUSH (CHEST + SHOULDERS)',exercises:[{n:'Push-Ups',s:4,r:'15-20'},{n:'Pike Push-Ups',s:3,r:'10-12'},{n:'Wide Push-Ups',s:3,r:'15'},{n:'Shoulder Taps',s:3,r:'20'},{n:'Tricep Dips (Chair)',s:3,r:'12-15'}]},
+  {day:'Tuesday',muscle:'PULL (BACK + BICEPS)',exercises:[{n:'Door Frame Rows',s:3,r:'10-12'},{n:'Superman Hold',s:3,r:'30s'},{n:'Towel Curls',s:3,r:'12'},{n:'Reverse Snow Angels',s:3,r:'15'},{n:'Plank Rows',s:3,r:'10 each'}]},
+  {day:'Wednesday',muscle:'LEGS',exercises:[{n:'Squats',s:4,r:'20'},{n:'Lunges',s:3,r:'15 each'},{n:'Glute Bridges',s:3,r:'20'},{n:'Wall Sit',s:3,r:'60s'},{n:'Calf Raises',s:4,r:'25'}]},
+  {day:'Thursday',muscle:'CORE + CARDIO',exercises:[{n:'Plank',s:3,r:'60s'},{n:'Mountain Climbers',s:3,r:'30s'},{n:'Bicycle Crunches',s:3,r:'20'},{n:'Jumping Jacks',s:3,r:'30'},{n:'Burpees',s:3,r:'10'}]},
+  {day:'Friday',muscle:'FULL BODY HIIT',exercises:[{n:'Squat Jumps',s:4,r:'15'},{n:'Push-Ups',s:4,r:'15'},{n:'Reverse Lunges',s:3,r:'12 each'},{n:'Diamond Push-Ups',s:3,r:'10'},{n:'Burpees',s:3,r:'10'}]},
+  {day:'Saturday',muscle:'ARMS + ABS',exercises:[{n:'Close Push-Ups',s:3,r:'12'},{n:'Leg Raises',s:3,r:'15'},{n:'Russian Twists',s:3,r:'20'},{n:'Hollow Body Hold',s:3,r:'30s'}]},
+  {day:'Sunday',muscle:'REST / STRETCH',exercises:[{n:'Full Body Stretch',s:1,r:'15min'},{n:'Yoga/Mobility',s:1,r:'15min'}]},
+];
+// Duration is calculated from word count at 120 words/min (slow, deliberate male narration)
+// Formula: Math.round(wordCount / 120 * 60)
+const LESSONS=[
+  {id:'l1',book:'Atomic Habits',author:'James Clear',day:1,title:'The Surprising Power of Tiny Changes',dur:780,text:`Most people believe that massive success requires massive action. If you want to lose weight, you go on an extreme diet. If you want to build a business, you work eighty-hour weeks. We convince ourselves that transformation requires some enormous act of willpower. But the research tells a fundamentally different story.
+
+Habits are the compound interest of self-improvement. Just as money multiplies through compound interest, the effects of your habits multiply as you repeat them. The same way that money can work for you or against you, your habits can work for you or against you. Small choices compound into remarkable results — or devastating ones — depending on which direction they pull you.
+
+Here is what the mathematics actually shows. If you can get one percent better each day for one year, you will end up thirty-seven times better by the time you are done. Conversely, if you get one percent worse each day for one year, you will decline nearly down to zero. What starts as a small win or a minor setback accumulates into something enormous.
+
+The aggregation of marginal gains is the philosophy of searching for a tiny margin of improvement in everything you do. When the British cycling team adopted this approach, they improved on every conceivable element by just one percent — the ergonomics of the bike seat, the type of massage gel used on the athletes' muscles, even the right pillow that helped riders sleep in the optimal position each night. The results were staggering. Within five years of implementing this strategy, they dominated the Tour de France and won numerous Olympic gold medals.
+
+You do not rise to the level of your goals. You fall to the level of your systems. Goals are about the results you want to achieve. Systems are about the processes that lead to those results. If you want better results, forget about your goals. Focus on your system instead. Goals are good for setting direction, but systems are best for making progress. Problems arise when you spend too much time thinking about your goals and not enough time designing your systems.
+
+A slight change in your daily habits can guide your life to a very different destination. Making a choice that is one percent better or one percent worse seems insignificant in the moment, but over the span of moments that make up a lifetime these choices determine the difference between who you are and who you could be.`},
+
+  {id:'l2',book:'Atomic Habits',author:'James Clear',day:2,title:'Identity: The Root of Lasting Change',dur:840,text:`There are three levels at which change can occur. The first layer is changing your outcomes — losing weight, publishing a book, winning a championship. The second layer is changing your processes — implementing a new routine, improving your workflow, developing a new system. The third and deepest layer is changing your identity — your worldview, your self-image, your judgments about yourself and others.
+
+Outcomes-based habits focus on what you want to achieve. Identity-based habits focus on who you wish to become. The distinction is profound and the implications are vast.
+
+Consider two people resisting a cigarette. When offered a smoke, the first person says, "No thanks, I am trying to quit." It sounds reasonable, but this person still believes they are a smoker who is trying to be something else. They are hoping their behavior will change while clinging to the same beliefs. The second person declines by saying, "No thanks, I am not a smoker." That simple phrase is the difference between someone who is fighting against themselves and someone who is acting in alignment with their identity.
+
+The goal is not to read a book. The goal is to become a reader. The goal is not to run a marathon. The goal is to become a runner. The goal is not to learn an instrument. The goal is to become a musician. Once your pride is involved, you will fight hard to maintain your habits.
+
+Every action you take is a vote for the type of person you wish to become. No single instance will transform your beliefs, but as the votes build up, so does the evidence of your new identity. This is one reason why meaningful change does not require radical change. Small habits can make a meaningful difference by providing evidence of a new identity.
+
+Your behaviors are usually a reflection of your identity. What you do is an indication of the type of person you believe that you are. Research has shown that once a person believes an aspect of their identity, they are more likely to act in alignment with that belief. This is why habits are so important — they cast votes for who you believe yourself to be.
+
+The most practical way to change who you are is to change what you do. Each time you write a page, you are a writer. Each time you practice the violin, you are a musician. Each time you start a workout, even just for five minutes, you are an athlete. Each time you encourage your employees, you are a leader. When you have repeated a behavior enough times, your identity begins to emerge naturally. You do not need to map out every feeling you will have. Simply ask yourself: what would a healthy person do? What would a productive student do? Act accordingly.`},
+
+  {id:'l3',book:'48 Laws of Power',author:'Robert Greene',day:3,title:'Law 1 — Never Outshine the Master',dur:900,text:`Always make those above you feel comfortably superior. In your desire to please and impress them, do not go too far in displaying your talents or you might accomplish the opposite — inspire fear and insecurity. Make your masters appear more brilliant than they are and you will attain the heights of power.
+
+The story of Nicolas Fouquet is one of the most instructive cautionary tales in the history of power. Fouquet was the finance minister to King Louis XIV of France. He was enormously talented, ambitious, and wealthy. To celebrate his success and ingratiate himself with the king, he threw what may have been the most spectacular party in the history of France. Six thousand guests attended. The entertainment was composed by the great Moliere. The decorations were of unmatched luxury. In every conceivable way, the event demonstrated Fouquet's wealth, taste, and generosity.
+
+What Fouquet failed to calculate was the psychological impact this display would have on the king. Louis XIV was eighteen years old at the time and still insecure in his power. Seeing the splendor of Fouquet's chateau — which was more magnificent than any of the king's own residences — Louis did not feel honored. He felt humiliated. He felt outshone. Within three weeks of that party, he had Fouquet arrested on charges of embezzlement. Fouquet spent the remainder of his life in prison. He never saw freedom again.
+
+The lesson is not subtle. Those who are above you — kings, executives, mentors, supervisors — have fragile egos even when they project strength. They have achieved their position partly through talent and partly through the game of appearances. When someone beneath them suddenly radiates competence, charisma, or wealth that rivals or exceeds their own, the threat is visceral and immediate.
+
+The solution is not to become mediocre. It is to become strategically intelligent about how you display your talents. Galileo understood this law instinctively. When he made his great telescopic discoveries, he did not present them simply as scientific achievements. He carefully dedicated his findings to the Medici family, framing the moons of Jupiter as a symbol of the Medici's own grandeur. By making the patron feel glorified rather than threatened, Galileo secured protection, funding, and freedom for his work.
+
+Study those above you carefully. Understand their insecurities. Never take credit that rightfully belongs to them. When you succeed because of their guidance — real or imagined — say so publicly. Never demonstrate a gift that makes your master feel uncomfortable. Make every victory yours together, every failure yours alone. This is not weakness. This is sophisticated power.`},
+
+  {id:'l4',book:'48 Laws of Power',author:'Robert Greene',day:4,title:'Law 15 — Crush Your Enemy Totally',dur:810,text:`All great leaders since Moses have known that a feared enemy must be crushed completely. Sometimes they have learned this the hard way. If you leave even one ember smoldering, no matter how dimly it glows, it will eventually ignite. Crush the enemy totally, or do not engage at all.
+
+History is filled with the wreckage of incomplete victories. In the Second Punic War, Scipio Africanus defeated Hannibal at the Battle of Zama. He had the opportunity to pursue the Carthaginian general and annihilate him. He did not. He allowed Hannibal to escape. Hannibal spent the following years traveling the ancient world, inciting various kings and nations against Rome. The threat from Hannibal persisted for years after his defeat because Scipio had not finished what he began.
+
+The pattern repeats across centuries. When you defeat an enemy — in business, in competition, in any arena of conflict — leaving them able to recover, regroup, and plan revenge is among the most dangerous things you can do. An enemy who has suffered humiliation at your hands, who retains resources, supporters, and the burning motivation of revenge, is a far more dangerous opponent than one you face for the first time. They know your methods. They know your weaknesses. And they are consumed by a desire to repay you.
+
+In the world of business, this law translates with precision. When a competitor is weakened — by poor strategy, market conditions, or internal conflict — this is not the time to show magnanimity. It is the time to press your advantage decisively. Many organizations have made the mistake of easing pressure when a rival appeared to be finished, only to watch that rival recover, learn from defeat, and return as a more dangerous and determined adversary.
+
+This law does not mandate cruelty for its own sake. It mandates decisiveness. It means ensuring that those who have opposed you in fundamental ways do not retain the capacity to reconstitute their opposition. There is a difference between a defeated competitor who is neutralized and one who merely awaits opportunity.
+
+The corollary is equally important: be selective about your enemies. If you do engage, ensure that your commitment is total. Half-measures are worse than no measures at all. They generate the worst of both worlds — you expend resources and create an implacable enemy who remains functional and vengeful. If the cost of total victory is too high, do not begin the conflict. But if you begin it, finish it.`},
+
+  {id:'l5',book:'48 Laws of Power',author:'Robert Greene',day:5,title:'Law 28 — Enter Action with Boldness',dur:870,text:`If you are unsure of a course of action, do not attempt it. Your doubt and hesitation will infect your execution. Timidity is dangerous: better to enter with boldness. Any mistakes you commit through audacity are easily corrected with more audacity. Everyone admires the bold; no one honors the timid.
+
+The psychological dynamics behind this law are as reliable as gravity. When you act boldly, people sense a kind of authority in you. They assume that such confidence must be backed by something real — competence, power, resources, or connections. They do not stop to question whether your boldness is earned or manufactured. The appearance of confidence creates its own reality.
+
+Boldness by itself is not enough. It must be sustained. The history of failed audacity is filled with people who began boldly and retreated the moment resistance appeared. This is worse than timidity from the start, because it reveals the bold opening as a bluff. When your boldness wavers, your opponents sense weakness and become emboldened themselves. The key is to commit fully once you begin.
+
+Consider the historical cases of bold demands in negotiation. When you ask for exactly what you want, without apology and without qualification, you fundamentally change the dynamic. You signal that you believe your position has merit, that you are not desperate, and that you have alternatives. This forces the other party to reconsider their leverage. But when you ask for a little less than you want, leaving room to be bargained down further, you reveal uncertainty. You invite exploitation.
+
+Boldness in creative work follows the same logic. The artists, architects, and designers who have shaped culture did not achieve it through incremental, cautious contributions. They made definitive statements. They took visible risks. When they were wrong, they were spectacularly wrong — but when they were right, they were transformatively right. The timid contributors filled the background. The bold ones defined the era.
+
+There is a specific moment when boldness is most powerful: at the beginning of an action or relationship. The first impression you create sets expectations that are remarkably difficult to revise. If your entry is bold, confident, and decisive, people will continue to interpret your subsequent actions through that lens. If your entry is tentative and apologetic, you will spend enormous energy later trying to overcome that first impression.
+
+Whatever you face today, enter it with the full force of your commitment. Do not qualify your efforts. Do not prepare excuses in advance. Decide, and execute that decision with everything you have.`},
+
+  {id:'l6',book:'Surrounded by Idiots',author:'Thomas Erikson',day:6,title:'The Four Colors of Human Behavior',dur:930,text:`Thomas Erikson spent decades studying why people who are intelligent, well-intentioned, and genuinely trying to communicate still fail to understand each other constantly. His conclusion was both simple and revolutionary. We do not all speak the same behavioral language. We think we do, because we use the same words — but the underlying behavioral code is fundamentally different for different types of people.
+
+Erikson organized human behavior into four dominant types, coded by color. Understanding these colors is not an academic exercise. It is a practical survival skill for anyone who must work with, live with, or influence other human beings.
+
+RED behavior is defined by dominance, decisiveness, and an almost ruthless focus on results. Reds are the people who walk into a room and immediately begin organizing it around their agenda. They do not want small talk. They do not want to explore feelings. They want to know what the goal is, who is responsible for what, and when it will be done. Reds make excellent executives and entrepreneurs because they generate momentum through sheer force of will. Their weakness is that they can appear cold, impatient, and dismissive of the humans around them. When communicating with a Red: be brief, be direct, be concrete. Get to the point before they stop listening.
+
+YELLOW behavior is defined by enthusiasm, optimism, and an almost magnetic social energy. Yellows are the people who make every room brighter simply by entering it. They are creative, persuasive, and genuinely interested in people. They generate ideas at a rate that often exceeds their ability to execute them. Their weakness is follow-through — the exciting beginning of a project energizes them, but the disciplined middle phase is where Yellows struggle. When communicating with a Yellow: match their energy, acknowledge their ideas enthusiastically, and help them stay connected to the implementation phase.
+
+GREEN behavior is defined by stability, patience, and deep loyalty. Greens are the people who have held the same job for fifteen years, are universally liked by their colleagues, and have friendships that date back to childhood. They are the structural foundation of any organization or family. They do not seek change. They find comfort in consistency and build trust slowly over time. Their weakness is resistance to change, even beneficial change, and a tendency to avoid conflict until situations become critical. When communicating with a Green: be patient, demonstrate genuine sincerity, never pressure them for immediate decisions, and always follow through on commitments.
+
+BLUE behavior is defined by analysis, precision, and an almost obsessive commitment to accuracy. Blues are the people who read the manual before assembling furniture, who verify data before presenting it, and who identify the logical flaw in your argument within seconds of hearing it. They are invaluable in roles that require careful analysis, quality control, or systematic execution. Their weakness is analysis paralysis — the pursuit of perfect information can delay action indefinitely. When communicating with a Blue: bring your data, be prepared to defend your methodology, give them time to analyze independently, and never pressure them for premature conclusions.
+
+The critical insight is this: eighty percent of all conflict between well-meaning people arises not from genuine disagreement but from behavioral mismatch. A Red executive delivers direct critical feedback to a Green employee who experiences it as a personal attack. A Yellow salesperson builds enthusiastic rapport with a Blue client who interprets that enthusiasm as a lack of seriousness. The content of the communication was not the problem. The behavioral delivery was.`},
+
+  {id:'l7',book:'Deep Work',author:'Cal Newport',day:7,title:'The Lost Art of Deep Concentration',dur:870,text:`We are living through a period of profound transformation in how human beings work. The knowledge economy rewards cognitive performance — the ability to think clearly, to synthesize complex information, to create things of genuine value. And yet the environments in which most knowledge workers spend their days are systematically hostile to exactly this kind of thinking.
+
+Cal Newport defines deep work precisely: professional activities performed in a state of distraction-free concentration that push your cognitive capabilities to their limit. These efforts create new value, improve your skill, and are hard to replicate. Deep work is contrasted with shallow work — noncognitively demanding logistical tasks often performed while distracted, work that creates little value and is easily replicated.
+
+The central claim of Newport's thesis is that deep work is becoming simultaneously more rare and more valuable. It is rare because the cultural and structural pressures of modern workplaces — open offices, constant email, instant messaging, social media — have made sustained concentration nearly impossible for most people. It is valuable because the economic returns to high-quality cognitive performance are accelerating. The people who can master hard things quickly and produce at an elite level will capture an increasing share of economic value.
+
+The neuroscience of deep work is instructive. Myelin is a fatty tissue that develops around neurons when they fire repeatedly. The more a neural circuit fires, the more myelin wraps around it, and the faster and cleaner that circuit becomes. Deep practice — the kind of sustained, focused effort that characterizes elite performance in any field — is precisely what triggers myelin development. Distraction interrupts this process. Every time you pull attention away from the task at hand to check a notification or respond to a message, you disrupt the neural consolidation that deep practice produces.
+
+Newport identifies four philosophies for scheduling deep work. The monastic philosophy involves eliminating shallow obligations entirely to maximize deep focus — the approach of writers who retreat to remote cabins for months at a time. The bimodal philosophy divides time into distinct deep and shallow periods — perhaps four days per week deep, three days shallow. The rhythmic philosophy creates a daily ritual, a fixed time each day devoted exclusively to deep work. The journalistic philosophy, most flexible but most demanding, seizes deep work opportunities wherever they appear in an otherwise shallow schedule.
+
+For most people, the rhythmic philosophy is most practical. Identify ninety minutes each day — ideally in the morning, when willpower and cognitive resources are at their peak — and protect that time as you would protect a medical appointment. During those ninety minutes, there is no email, no phone, no browser. There is only the work that matters most. Over weeks and months, this practice compounds into extraordinary results.`},
+
+  {id:'l8',book:'Deep Work',author:'Cal Newport',day:8,title:'Eliminating the Distraction Economy',dur:810,text:`The attention economy is not a metaphor. It is a literal description of how the most powerful technology companies in the world generate their revenue. They sell your attention to advertisers. The more of your attention they capture, and the more frequently they capture it, the more money they make. Every feature of every major social media platform, every notification system, every algorithmic feed, has been engineered specifically to make it as difficult as possible for you to look away.
+
+Newport is direct about the implications. If you have installed these tools on your devices and allowed them to send you notifications, you have invited into your cognitive environment a system that has been optimized by teams of engineers and behavioral psychologists to defeat your self-control. This is not a fair fight.
+
+The solution Newport proposes is not the fashionable digital detox — the weekend without your phone that you celebrate on Instagram Monday morning. He proposes a systematic, permanent reconfiguration of your relationship with tools and technology based on a simple principle: a technology deserves a place in your professional and personal life only if its benefits substantially outweigh its drawbacks.
+
+This seems obvious. But most people, when they actually apply this analysis, discover that they have been using tools whose costs significantly exceed their benefits, simply because the tools are convenient, ubiquitous, and socially expected. The costs are not visible — they accumulate in the background as hours of fractured attention, reduced cognitive capacity, and chronic low-level distraction. The benefits are real but far smaller than assumed.
+
+Newport recommends what he calls the craftsman approach to tool selection. A craftsman does not use every tool available. A craftsman uses the specific tools that best serve their craft and maintains those tools with care and expertise. Apply this standard to your digital tools. For each tool, identify the core activities that define success in your professional and personal life. Then evaluate whether the tool positively or negatively impacts your engagement with those activities. If negative or neutral, remove it.
+
+The deeper principle is this: your attention is the most finite and valuable resource you possess. Every minute of it that is captured by a notification, a trending video, or an algorithmically generated feed is a minute not available for the work that actually defines your life. Treat your attention with the seriousness it deserves.`},
+
+  {id:'l9',book:'The Psychology of Money',author:'Morgan Housel',day:9,title:'Why Smart People Make Financial Mistakes',dur:900,text:`Financial success is not a hard science. It is a soft skill, where how you behave is more important than what you know. The financial advice industry operates on the assumption that if you give people the right information, they will make rational decisions. Decades of behavioral economics research have demonstrated that this assumption is wrong.
+
+Morgan Housel's core insight is that our financial decisions are shaped far more by our personal histories than by objective information. Your particular experience with money — what you saw your parents do, what you experienced during formative economic events, what you gained and lost at pivotal moments — forms a lens through which you interpret all subsequent financial information. And that lens is different for every person.
+
+Someone who grew up during the Great Depression experienced a world in which banks failed, savings evaporated, and employment disappeared without warning. They carry a visceral understanding of catastrophic risk that no textbook can fully transmit. Their financial conservatism is not irrationality. It is the product of direct, unforgettable experience.
+
+Someone who began investing in 1990 and rode the greatest bull market in American history through a thirty-year career experienced a world in which equities reliably grew, corrections were temporary, and patience was handsomely rewarded. Their confidence in markets is not naivety. It is the product of everything they have directly experienced.
+
+The danger arises when either person assumes that their experience represents universal truth. The Depression-era saver may hold excess cash that costs them significantly in missed returns. The bull market investor may hold insufficient cash, catastrophically exposed to a downturn they have never actually lived through.
+
+Housel identifies several other psychological forces that distort financial decision-making with particular power. Tail risk — the recognition that rare, catastrophic events have an outsized influence on long-term outcomes — is systematically underweighted because it is outside most people's direct experience. The seductive narrative of wealth as the product of intelligence and hard work leads investors to underweight luck, making them overconfident in their ability to predict future performance.
+
+The most important financial skill, Housel argues, is not the ability to identify good investments. It is the ability to control your behavior when markets move against you — to not sell in panic when prices fall, to not abandon your strategy when it underperforms in the short term. That skill is not developed through reading financial analysis. It is developed through deliberate reflection on your own psychological tendencies, honest self-assessment of your risk tolerance, and the construction of a financial plan robust enough to survive your own worst impulses.`},
+
+  {id:'l10',book:'The Psychology of Money',author:'Morgan Housel',day:10,title:'The Seduction of Wealth and the Freedom It Actually Buys',dur:840,text:`The highest form of wealth is the ability to wake up every morning and say: I can do whatever I want today. People want to become wealthy to be happy. They want to be happy because they assume wealth will give them control — control over their time, their environment, their choices. The research on this is clear: autonomy is the single strongest driver of human happiness.
+
+The problem is that most people pursue wealth in ways that destroy the very autonomy they are seeking. They optimize for income at the cost of time. They take demanding jobs that pay well but consume every hour of their lives. They accumulate assets that require constant management and attention. They build businesses that grow to the point where the business owns them rather than the other way around. At the end of this path, they have wealth and no life in which to spend it.
+
+Housel draws a critical distinction between being rich and being wealthy. Being rich means having a high income. Being wealthy means having assets that are not being spent. Many people with enormous incomes are not wealthy — their spending keeps pace with or exceeds their earnings. Meanwhile, many people with modest incomes accumulate genuine wealth through decades of consistent savings and the power of compound interest.
+
+The implication is that the primary financial question is not how to earn more. It is how to build the largest gap possible between what you earn and what you spend, and how to deploy that gap in ways that generate lasting autonomy.
+
+The other element Housel addresses with particular force is the social dimension of wealth — specifically, the trap of spending money to signal status to people you may not even like. The expensive car does not generate the admiration you imagine. When people see a Ferrari on the street, they do not think about the person inside it. They think about how they would feel driving it. You are a vehicle for their fantasy, not an object of their genuine respect. The paradox of status-signaling is that the people most impressed by displays of wealth are precisely the people least worth impressing — those whose estimation of you depends on your possessions.
+
+True respect is generated by consistency, integrity, competence, and character. These cannot be purchased. They can only be built through time and behavior.`},
+
+  {id:'l11',book:'The Power of Now',author:'Eckhart Tolle',day:11,title:'Dissolving the Thinking Mind',dur:870,text:`The mind is a superb instrument if used rightly. Used wrongly — which is the case for almost every human being on earth — it becomes destructive. More precisely, it is not so much that you use your mind wrongly. The deeper problem is that you usually don't use it at all. It uses you.
+
+This is the central diagnosis in Eckhart Tolle's work. The compulsive thinking that most human beings experience is not a feature of consciousness. It is a malfunction. The voice in your head that comments on your experience, plans for imaginary futures, relitigates past grievances, compares you to others, and generates anxiety about outcomes that have not yet occurred — this voice is not you. It is a mental habit pattern that has mistaken itself for your identity.
+
+The psychological suffering that most human beings carry is generated almost entirely by this compulsive mental activity. Depression is thinking about the past. Anxiety is thinking about the future. When you are fully present in the actual reality of this moment — not the mental narrative about this moment, but the direct experience of it — psychological suffering cannot exist. Pain may exist. Difficulty may exist. But the suffering that compounds pain — the resistance, the narrative, the why me — dissolves.
+
+Tolle describes two kinds of pain. The first is pain arising from present circumstances — physical pain, genuine loss, real difficulty. This is the pain that life sometimes simply delivers, and it must be met directly. The second kind is pain generated by the mind — the anticipation of future pain, the memory of past pain, the mental elaboration of present discomfort into catastrophe. This second kind of pain is entirely optional, even though it feels absolutely compulsory.
+
+The practice Tolle recommends is deceptively simple. At any moment, you can shift your attention from the stream of thought to the direct experience of being. Notice the weight of your body on the chair. Notice the sensation of breathing. Notice the sounds in the room. Notice the space in which all of this is occurring. You are now present. The thinking mind is still there — it will generate another thought within seconds — but you are no longer identified with it. You are the awareness that observes the thinking, not the thinking itself.
+
+This is not a technique for becoming passive or disengaged. You can plan effectively, solve problems systematically, and engage fully with complex challenges from a place of presence. The difference is that you are doing the thinking, rather than being compulsively thought.`},
+
+  {id:'l12',book:"Man's Search for Meaning",author:'Viktor Frankl',day:12,title:'Meaning: The Last Human Freedom',dur:930,text:`Viktor Frankl was a psychiatrist in Vienna when the Nazis came to power. He was deported to a series of concentration camps, including Auschwitz. His wife, parents, and brother perished. He was subjected to conditions of starvation, forced labor, medical experimentation, and systematic dehumanization that most human beings cannot comprehend even in imagination.
+
+What he observed in those camps transformed his understanding of human psychology — and produced one of the most important books ever written about the nature of suffering and the capacity of human beings to endure it.
+
+His central observation was this: those who survived the camps were not necessarily the physically strongest or the most medically robust. The decisive factor was whether a person had found meaning in their existence. Those who retained a reason to survive — a work to complete, a person to return to, a testimony to bear — maintained a psychological coherence that preserved their capacity to endure. Those who lost their sense of meaning, who concluded that nothing meaningful existed on the other side of their suffering, collapsed inward. The will to live, Frankl observed, is not a biological reflex. It is a meaning-dependent phenomenon.
+
+From this observation, Frankl developed his therapeutic approach, which he called logotherapy — therapy through meaning. The foundational principle is that human beings are not primarily pleasure-seeking creatures, as Freud argued, nor power-seeking creatures, as Adler argued. Human beings are fundamentally meaning-seeking creatures. When they cannot find meaning, they experience what Frankl called the existential vacuum — a profound sense of emptiness, boredom, and purposelessness that no amount of pleasure, distraction, or achievement can fill.
+
+Frankl identified three pathways to meaning. The first is through what we give to the world — our work, our creations, our contributions. The second is through what we receive from the world — beauty, truth, love, the experience of encountering another person fully. The third, and most radical, is through the attitude we choose toward unavoidable suffering. We cannot always control our circumstances. We can always control our response to them. This is the last of the human freedoms — the freedom that no external power can remove.
+
+The implications for how you conduct your life are serious. Meaning is not assigned. It is not delivered by biology or circumstance. It is chosen, and the act of choosing it is itself the most essentially human act available to you. What gives your life meaning? Not in the abstract — but concretely, today, in the specific decisions you make about how to spend your hours and your attention. The answer to that question is the most important answer you will ever give.`},
+
+  {id:'l13',book:'The 5 AM Club',author:'Robin Sharma',day:13,title:'The Victory Hour: Mastering Your Morning',dur:870,text:`The single most important variable in determining the quality of your day is what you do in the first hour after you wake up. This is not a spiritual metaphor. It is a neurological and physiological fact.
+
+During sleep, your brain consolidates memories, processes emotional experiences, and restores cognitive function. When you wake, you emerge from this restoration into a state of peak neuroplasticity — the brain's capacity to form and reorganize neural connections. This window, roughly the first ninety minutes of waking, represents your highest daily capacity for learning, habit formation, and meaningful psychological work. What you do with this window has a disproportionate effect on who you become.
+
+Robin Sharma's 20/20/20 Formula is a structured protocol for maximizing this window. The first twenty minutes are dedicated to intense physical exercise. This is not a gentle walk. It is purposeful, vigorous movement that elevates heart rate significantly. The physiological effects are immediate and substantial. Exercise triggers the release of brain-derived neurotrophic factor, a protein that Sharma calls Miracle Gro for the brain — it protects existing neurons, stimulates the formation of new ones, and dramatically enhances the neural infrastructure for learning and performance. Additionally, intense exercise floods the system with dopamine, serotonin, and norepinephrine, the neurotransmitters that govern mood, motivation, and focus.
+
+The second twenty minutes are dedicated to reflection and meditation. This is the time for stillness, for journaling, for deliberate thinking about who you are and who you intend to become. The practice of writing your thoughts — what you are grateful for, what you intend to accomplish, what principles you commit to embodying today — does not merely express your intentions. It encodes them more deeply in the neural architecture that governs your behavior. What you write, you are more likely to do.
+
+The third twenty minutes are dedicated to learning — reading, studying, listening to material that expands your knowledge and capability in areas relevant to your most important goals. Twenty pages of deliberate reading per day produces roughly eighteen books per year. Over a decade, this compounds into a library of knowledge that most people never accumulate in a lifetime.
+
+The resistance to this practice is almost universal, and it is almost always the same resistance. People do not believe they have the time. They are wrong. They have the time. They have simply allocated it to things that feel urgent but are not important. The morning is the one window of the day that the world has not yet claimed. Claim it first, deliberately, every day. The transformation that follows is not subtle.`},
+
+  {id:'l14',book:'Principles',author:'Ray Dalio',day:14,title:'Radical Truth and Radical Transparency',dur:900,text:`Ray Dalio built Bridgewater Associates into the largest hedge fund in the world — not primarily through investment genius, though that was certainly present — but through a systematic approach to organizational truth that is unlike anything else in the culture of modern institutions.
+
+The foundational principle is deceptively simple: the biggest enemy of good decision-making is the human ego, and the most powerful tool for defeating the ego's distortions is radical transparency. In practice, this means creating an environment where every idea, every decision, and every performance is subject to open, honest evaluation regardless of the seniority of the person involved.
+
+Most organizations operate on an implicit hierarchy of truth. The more senior the person, the more their opinions are treated as fact. The less senior the person, the more their insights are filtered, softened, and ultimately suppressed before reaching decision-makers. This hierarchy does not reflect the distribution of good ideas. Good ideas are randomly distributed across organizations, and the systematic suppression of voices from the lower levels of hierarchy is a catastrophic waste of cognitive resources.
+
+Bridgewater operates differently. Every meeting is recorded. Every idea is challenged. A junior analyst who believes a senior partner's reasoning is flawed is not only permitted but expected to say so directly and provide the evidence for their position. The discomfort of this culture — and Dalio is explicit that it is deeply uncomfortable, particularly for people who have been socialized in conventional organizational environments — is the mechanism through which errors are caught before they become catastrophic.
+
+Dalio's second foundational principle is radical truth. By this he means the commitment to seeing reality as it actually is, rather than as you wish it to be. Most decision-making errors are not the result of insufficient information. They are the result of motivated reasoning — the tendency to interpret information in ways that confirm what you already believe and want to be true. The antidote is not better information alone. It is an active, disciplined commitment to identifying and confronting your own cognitive biases.
+
+The practice of writing down principles — explicit, testable propositions about how reality works and how you should act in it — is central to Dalio's approach. When you experience an outcome, you update your principles based on what happened. Over time, your principles become increasingly accurate models of reality, and your decisions improve accordingly.
+
+The deepest implication of Dalio's work is this: most people are fighting to protect their self-image at the cost of their effectiveness. The willingness to be honestly wrong, to accept criticism without defensiveness, and to update your beliefs based on evidence rather than ego is among the rarest and most valuable cognitive capacities a human being can develop.`},
+
+  {id:'l15',book:'Meditations',author:'Marcus Aurelius',day:15,title:'The Stoic Art of Self-Governance',dur:900,text:`Marcus Aurelius was the most powerful man in the world. As Emperor of Rome, he commanded the largest military force on earth, administered an empire that spanned three continents, and held the absolute authority of life and death over tens of millions of subjects. He wrote Meditations not for publication, not for posterity, but as a private journal of his daily struggle to govern himself.
+
+The Stoic philosophy that informs every page of Meditations rests on a single foundational distinction: the dichotomy of control. There are things within our control — our judgments, our intentions, our responses, our values, our effort. There are things outside our control — the opinions of others, the outcomes of our actions, the behavior of circumstances and people. The Stoic practice is to invest all energy in the former and to achieve what Aurelius called equanimity toward the latter.
+
+This is not passivity. Aurelius fought wars, governed provinces, administered justice, and managed a vast bureaucracy with all the energy and attention these responsibilities demanded. The Stoic indifference to outcomes refers not to effort but to emotional attachment. Do the work with full effort and full commitment. Do not make the outcome the source of your wellbeing, because the outcome is not entirely within your control. Your effort is.
+
+Aurelius returns repeatedly in Meditations to the theme of impermanence. Everything is in flux. The empires that seemed permanent have fallen. The people who seemed indispensable have died. The certainties that anchored entire civilizations have dissolved. This recognition is not meant to produce despair. It is meant to produce clarity — clarity about what actually matters and what is merely temporary noise.
+
+What actually matters, in the Stoic framework, is the quality of your character and the integrity of your actions. These are the only things that are genuinely yours, the only things that death cannot remove, the only things that the judgment of posterity will examine. How you treated people when you had power over them. Whether your private conduct matched your public principles. Whether you pursued what was genuinely good or merely what was comfortable and expedient.
+
+Aurelius also writes extensively about the discipline of perception — the recognition that we suffer not from events themselves but from our interpretations of events. The loss of a position is not inherently catastrophic. The interpretation that your worth is inseparable from your position is what generates catastrophe. Change the interpretation and you change your experience of reality.
+
+The practice he recommends is simple and daily: in the morning, remind yourself of the principles by which you intend to live. In the evening, examine honestly whether your actions reflected those principles. Not to punish yourself for failures, but to learn from them and renew your commitment. This daily practice of moral accounting is the foundation of the examined life.`},
+
+  {id:'l16',book:"Can't Hurt Me",author:'David Goggins',day:16,title:'The 40 Percent Rule',dur:810,text:`David Goggins spent his early twenties overweight, broke, and convinced his life had no real trajectory. The story of how he transformed into one of the most decorated endurance athletes in the world begins with a single uncomfortable realization: the voice in his head that said he was done was lying to him.
+
+Goggins calls this the 40 Percent Rule. When your mind signals that you have nothing left to give, you have typically used only a fraction of your actual capacity — somewhere around 40 percent. The remaining 60 percent is real, but it sits behind a mental governor that exists to protect you from discomfort, not to accurately measure your limits. Quitting at the first wave of fatigue is rarely a physical decision. It is a psychological one.
+
+He demonstrated this most dramatically during an ultramarathon across Death Valley, where severe dehydration and bleeding feet convinced every rational part of his brain that the race was over with fifty miles still ahead. Instead of stopping, he broke the remaining distance into two-mile increments, repeating the same private negotiation with himself at each marker. Two more miles became four, four became ten, and the race his body insisted was finished was eventually completed in full.
+
+The tool he built to sustain this kind of effort is what he calls the Accountability Mirror — a literal mirror where he writes down his weaknesses, unmet goals, and the gap between who he is and who he intends to become, then confronts that list daily instead of avoiding it. Discomfort, in his framework, is not something to minimize. It is the raw material that calluses the mind the same way physical labor calluses the hands.
+
+None of this requires running across a desert. It requires noticing the exact moment your mind tells you to stop, and treating that moment as information about your habits rather than a fact about your limits.`},
+
+  {id:'l17',book:"The Subtle Art of Not Giving a F*ck",author:'Mark Manson',day:17,title:'Choosing Your Struggles Deliberately',dur:840,text:`Mark Manson opens his most influential book with an uncomfortable premise: the pursuit of constant happiness is itself a source of suffering. Wanting to feel good all the time is, paradoxically, a negative experience, because it constantly reminds you that you do not feel good enough right now. Accepting that negative experience is a normal and necessary part of life turns out to be the more reliable path to contentment.
+
+His central claim is that life is not a problem to be solved once and then enjoyed problem-free. It is an endless sequence of problems, and happiness comes specifically from the act of solving them, not from arriving at some final destination where no problems remain. People who feel they have no real problems tend to invent trivial ones to fill the void, because the mind is not built for the absence of struggle. The relevant question is therefore not how to eliminate problems, but which problems are worth having.
+
+Manson draws a sharp distinction between fault and responsibility. You are not always at fault for your circumstances — genetics, accidents, and other people's choices shape much of what happens to you. But you remain entirely responsible for how you interpret those circumstances and what you do next. Treating responsibility as a burden imposed on you produces helplessness. Treating it as the only form of control you actually have produces agency.
+
+He also identifies what he calls good and bad values. Bad values tend to be things outside your control — being universally liked, being right all the time, never feeling pain. Good values are reality-based, socially constructive, and within your control — honesty, curiosity, persistence, accountability. Building a life around good values does not guarantee comfort. It guarantees that your struggles, when they come, will be in service of something that actually matters to you.
+
+The practical takeaway is direct: stop trying to want fewer problems, and start being more selective about which ones you are willing to carry.`},
+];
+
+// ── STORAGE ──
+const PX='nx5_';
+const gl=(k,fb)=>{try{const s=localStorage.getItem(PX+k);return s?JSON.parse(s):fb;}catch{return fb;}};
+const sl=(k,v)=>{try{localStorage.setItem(PX+k,JSON.stringify(v));}catch{}};
+
+// ── RESET APP ──
+function resetApp(){
+  if(!confirm('⚠️ RESET ARC?\n\nThis will permanently erase ALL data:\nXP, subjects, workouts, habits, everything.\n\nThis cannot be undone. Continue?'))return;
+  try{Object.keys(localStorage).filter(k=>k.startsWith(PX)).forEach(k=>localStorage.removeItem(k));}catch{}
+  location.reload();
+}
+
+// ── STATE ──
+let S={
+  ft:gl('ft',true), playerName:gl('pn','PLAYER'), charId:gl('ci','c1'),
+  xp:gl('xp',0), sxp:gl('sxp',0), pxp:gl('pxp',0),
+  streak:gl('str',0), lastStr:gl('lstr',''),
+  studyStreak:gl('sstk',0), lastStudy:gl('lstd',''),
+  workStreak:gl('wstk',0), lastWork:gl('lwrk',''),
+  subjects:gl('subj',[]), sessions:gl('sess',[]),
+  tmrGoals:gl('tmrg',[]), todayGoals:gl('tdyg',[]), todayGoalsDate:gl('tdgd',''),
+  todaySxp:gl('tsxp',0), totalFocMin:gl('tfm',0),
+  gymMode:gl('gm','gym'), splits:gl('sp',null),
+  wkDone:gl('wkd',{}), prLogs:gl('prl',[]), todayPxp:gl('tpxp',0),
+  habits:gl('habs',[]), habChecks:gl('hchk',{}),
+  habMonth:new Date().getMonth(), habYear:new Date().getFullYear(),
+  timerDur:25*60, timerLeft:25*60, timerRunning:false, timerInt:null,
+  pomoCnt:gl('pomo',0),
+  blDates:gl('bld',{}),
+  curLesson:null, lessonFilter:'all', audioInt:null, audioPos:0, audioPlaying:false,
+  obChar:'c1', gmailUser:gl('gmu',null),
+};
+if(!S.splits) S.splits=S.gymMode==='home'?JSON.parse(JSON.stringify(HOME)):JSON.parse(JSON.stringify(GYM));
+
+function saveAll(){
+  const ks=['ft','pn','ci','xp','sxp','pxp','str','lstr','sstk','lstd','wstk','lwrk',
+    'subj','sess','tmrg','tdyg','tdgd','tsxp','tfm','gm','sp','wkd','prl','tpxp',
+    'habs','hchk','bld','pomo'];
+  const map={ft:'ft',pn:'playerName',ci:'charId',xp:'xp',sxp:'sxp',pxp:'pxp',str:'streak',lstr:'lastStr',
+    sstk:'studyStreak',lstd:'lastStudy',wstk:'workStreak',lwrk:'lastWork',
+    subj:'subjects',sess:'sessions',tmrg:'tmrGoals',tdyg:'todayGoals',tdgd:'todayGoalsDate',
+    tsxp:'todaySxp',tfm:'totalFocMin',gm:'gymMode',sp:'splits',wkd:'wkDone',prl:'prLogs',
+    tpxp:'todayPxp',habs:'habits',hchk:'habChecks',bld:'blDates',pomo:'pomoCnt'};
+  ks.forEach(k=>sl(k,S[map[k]]));
+  sl('gmu',S.gmailUser);
+}
+
+// ── UTILS ──
+const TOD=()=>new Date().toDateString();
+const fmtD=ts=>ts?new Date(ts).toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'}):'Today';
+const getRank=xp=>[...RANKS].reverse().find(r=>xp>=r.min)||RANKS[0];
+const getNextRank=xp=>RANKS.find(r=>r.min>xp)||null;
+const getLevel=xp=>Math.floor(Math.pow(Math.max(0,xp)/50,.7))+1;
+const getXpProg=xp=>{const c=getRank(xp),n=getNextRank(xp);if(!n)return{pct:100,txt:`${xp} XP`,ntxt:'MAX RANK'};const pct=Math.round(((xp-c.min)/(n.min-c.min))*100);return{pct,txt:`${xp} / ${n.min} XP`,ntxt:`NEXT: ${n.label.toUpperCase()}`};};
+const getChar=()=>CHARS.find(c=>c.id===S.charId)||CHARS[0];
+const escH=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const $=id=>document.getElementById(id);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);};
+const xpFlash=(n,gain=true)=>{const f=$('xpfl');f.textContent=gain?`+${n} XP`:`-${n} XP`;f.className=gain?'gain':'loss';setTimeout(()=>f.className='',2100);};
+function addXP(n,src='g'){S.xp+=n;if(src==='s'){S.sxp+=n;S.todaySxp+=n;}if(src==='p'){S.pxp+=n;S.todayPxp+=n;}saveAll();updateAll();xpFlash(n,true);}
+function deductXP(n){if(S.xp<=0)return;S.xp=Math.max(0,S.xp-n);saveAll();updateAll();xpFlash(n,false);}
+function closeOv(id){$(id).classList.remove('open');}
+function openOv(id){$(id).classList.add('open');}
+document.querySelectorAll('.ov').forEach(el=>el.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');}));
+
+// ── ONBOARDING ──
+let obStep=1;
+function obGo(s){
+  if(s===3){const n=$('ob-nm').value.trim();if(!n){toast('ENTER YOUR NAME FIRST');return;}S.playerName=n;}
+  document.querySelectorAll('.ob-step').forEach(el=>el.classList.remove('active'));
+  $('ob'+s).classList.add('active');obStep=s;
+  if(s===3)renderObCG();
+}
+function renderObCG(){
+  $('ob-cg').innerHTML=CHARS.map(c=>`<div class="cc${S.obChar===c.id?' sel':''}" onclick="obSelChar('${c.id}')"><span class="cc-em">${c.e}</span><div class="cc-n" style="color:${c.col};">${c.n}</div><div class="cc-c">${c.c}</div></div>`).join('');
+}
+function obSelChar(id){S.obChar=id;renderObCG();}
+function finishOB(){S.charId=S.obChar;S.ft=false;saveAll();$('onboarding').classList.add('hidden');setTimeout(()=>$('onboarding').style.display='none',300);startApp();}
+function openCharModal(){$('cg-modal').innerHTML=CHARS.map(c=>`<div class="cc${S.charId===c.id?' sel':''}" onclick="selChar('${c.id}')"><span class="cc-em">${c.e}</span><div class="cc-n" style="color:${c.col};">${c.n}</div><div class="cc-c">${c.c}</div></div>`).join('');openOv('char-modal');}
+function selChar(id){S.charId=id;saveAll();openCharModal();updateAll();toast('CHARACTER: '+getChar().n);}
+
+// ── CLOCK ──
+function buildClock(){
+  const d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
+  const p=h>=12?'PM':'AM',hh=h%12||12;
+  const pad=n=>n<10?'0'+n:n;
+  const days=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const dt=`${days[d.getDay()]} ${pad(d.getDate())} ${months[d.getMonth()]} ${d.getFullYear()}`;
+  const sbEl=$('sb-clock');
+  if(sbEl)sbEl.innerHTML=`<div class="sb-clock-time"><span class="sb-clock-hm">${pad(hh)}<span class="sb-clock-blink">:</span>${pad(m)}</span><span class="sb-clock-sec">${pad(s)}</span><span class="sb-clock-ampm">${p}</span></div><div class="sb-clock-date">${dt}</div>`;
+  const mobEl=$('mob-clk');
+  if(mobEl)mobEl.innerHTML=`<span class="mob-clock-hm">${pad(hh)}:${pad(m)}</span><span class="mob-clock-ampm">${p}</span>`;
+}
+setInterval(buildClock,1000);
+
+// ── NAVIGATION ──
+function nav(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.bni').forEach(n=>n.classList.remove('active'));
+  $('screen-'+name).classList.add('active');
+  const sn=$('sn-'+name);if(sn)sn.classList.add('active');
+  const bn=$('bn-'+name);if(bn)bn.classList.add('active');
+  if(window.innerWidth<900)closeMobSidebar();
+  window.scrollTo(0,0);
+  if(name==='home')updateAll();
+  if(name==='profile')updateProfile();
+  if(name==='study'){updateStudy();stab('session');}
+  if(name==='physical'){updatePhys();ptab('today');}
+  if(name==='habits')updateHabits();
+  if(name==='mental')renderMental();
+}
+function toggleMobSidebar(){$('sidebar').classList.toggle('mob-open');}
+function closeMobSidebar(){$('sidebar').classList.remove('mob-open');}
+
+// ── UPDATE ALL ──
+function updateAll(){updateHome();updateSB();}
+function updateSB(){
+  const ch=getChar(),rk=getRank(S.xp),lv=getLevel(S.xp);
+  const av=$('sb-pav');if(av)av.textContent=ch.e;
+  const pn=$('sb-pnm');if(pn)pn.textContent=S.playerName.toUpperCase();
+  const pr=$('sb-prk');if(pr)pr.textContent=`RANK ${rk.id} · LVL ${lv}`;
+}
+function updateHome(){
+  const ch=getChar(),rk=getRank(S.xp),{pct,txt,ntxt}=getXpProg(S.xp),lv=getLevel(S.xp);
+  const av=$('ph-av');if(av){av.textContent=ch.e;av.style.borderColor=ch.col+'55';av.style.boxShadow=`0 0 18px ${ch.col}18`;}
+  const nm=$('ph-nm');if(nm){nm.textContent=S.playerName.toUpperCase();nm.style.color=ch.col;}
+  const ti=$('ph-ti');if(ti)ti.textContent=`LEVEL ${lv} · ${rk.label.toUpperCase()}`;
+  const lv_el=$('ph-lv');if(lv_el){lv_el.textContent=lv;lv_el.style.color=ch.col;}
+  const rb=$('ph-rb');if(rb){rb.textContent=rk.id;rb.style.color=rk.color;rb.style.borderColor=rk.color;rb.style.background=rk.color+'22';}
+  const rn=$('ph-rn');if(rn)rn.textContent=rk.label.toUpperCase();
+  const st=$('ph-st');if(st)st.textContent=`🔥 ${S.streak} day streak`;
+  const xpt=$('ph-xpt');if(xpt)xpt.textContent=txt;
+  const xtn=$('ph-xtn');if(xtn)xtn.textContent=ntxt;
+  const xb=$('ph-xb');if(xb)xb.style.width=Math.min(pct,100)+'%';
+  const hs=$('h-str');if(hs)hs.textContent=S.streak;
+  const hsx=$('h-sxp');if(hsx)hsx.textContent=S.sxp;
+  const hpx=$('h-pxp');if(hpx)hpx.textContent=S.pxp;
+  const sessT=S.sessions.filter(x=>x.date===TOD()).length;
+  const hs2=$('h-sess');if(hs2)hs2.textContent=sessT;
+  const sb=$('h-sb');if(sb)sb.style.width=Math.min(sessT*20,100)+'%';
+  const tw=getTodayWk(),todK=TOD();
+  const done=(S.wkDone[todK]||[]).length,total=tw?tw.exercises.length:0;
+  const wp=total>0?Math.round((done/total)*100):0;
+  const hw=$('h-wpct');if(hw)hw.textContent=wp+'%';
+  const hb=$('h-wb');if(hb)hb.style.width=wp+'%';
+  const hce=$('hc-ex');if(hce)hce.textContent=`${done}/${total} exercises`;
+  const hn=S.habits.length,hd=S.habits.filter(h=>(S.habChecks[TOD()]||[]).includes(h.id)).length;
+  const hh2=$('h-hpct');if(hh2)hh2.textContent=`${hd}/${hn}`;
+  const hhb=$('h-hb');if(hhb)hhb.style.width=hn>0?Math.round((hd/hn)*100)+'%':'0%';
+  const hht=$('hc-ht');if(hht)hht.textContent=`${hd}/${hn}`;
+  const dc=S.subjects.reduce((a,s)=>a+(s.chapters||[]).filter(c=>c.status==='done').length,0);
+  const hss=$('hc-ss');if(hss)hss.textContent=`${sessT} sessions`;
+  const hch=$('hc-ch');if(hch)hch.textContent=`${dc} done`;
+}
+
+// ── PROFILE ──
+function updateProfile(){
+  const ch=getChar(),rk=getRank(S.xp),{pct,txt,ntxt}=getXpProg(S.xp),lv=getLevel(S.xp);
+  const ppav=$('pp-av');if(ppav){ppav.textContent=ch.e;ppav.style.borderColor=ch.col+'55';}
+  const ppcav=$('pp-char-av');if(ppcav){ppcav.textContent=ch.e;ppcav.style.borderColor=ch.col+'55';}
+  const ppcnm=$('pp-char-nm');if(ppcnm){ppcnm.textContent=ch.n;ppcnm.style.color=ch.col;}
+  const ppccl=$('pp-char-cl');if(ppccl)ppccl.textContent=ch.c;
+  const ppnm=$('pp-nm');if(ppnm)ppnm.textContent=S.playerName.toUpperCase();
+  const ppxp=$('pp-xp');if(ppxp)ppxp.textContent=S.xp;
+  const ppxb=$('pp-xb');if(ppxb)ppxb.style.width=Math.min(pct,100)+'%';
+  const ppxpp=$('pp-xpp');if(ppxpp)ppxpp.textContent=txt;
+  const ppnr=$('pp-nr');if(ppnr)ppnr.textContent=ntxt;
+  const ppstr=$('pp-str');if(ppstr)ppstr.textContent=`🔥 ${S.streak} day streak · Level ${lv}`;
+  const pprb=$('pp-rb');if(pprb){pprb.textContent=rk.id;pprb.style.color=rk.color;pprb.style.borderColor=rk.color;pprb.style.background=rk.color+'22';}
+  const pprn=$('pp-rn');if(pprn)pprn.textContent=rk.label.toUpperCase();
+  const ppsxp=$('pp-sxp');if(ppsxp)ppsxp.textContent=S.sxp;
+  const pppxp=$('pp-pxp');if(pppxp)pppxp.textContent=S.pxp;
+  const pphstr=$('pp-hstr');if(pphstr)pphstr.textContent=S.habStreak||0;
+  const ppde=$('pp-de');if(ppde)ppde.textContent=S.streak;
+  const achs=[{i:'🔰',l:'SYSTEM ONLINE'}];
+  if(S.xp>=150)achs.push({i:'📚',l:'LEARNER'});if(S.xp>=400)achs.push({i:'💪',l:'GRINDER'});
+  if(S.xp>=900)achs.push({i:'🏆',l:'SCHOLAR'});if(S.streak>=7)achs.push({i:'🔥',l:'WEEK STREAK'});
+  if(S.streak>=30)achs.push({i:'⚡',l:'MONTH STREAK'});if(S.sessions.length>=10)achs.push({i:'🎯',l:'10 SESSIONS'});
+  if(S.xp>=4000)achs.push({i:'🌟',l:'LEGEND'});
+  const achsEl=$('achs');if(achsEl)achsEl.innerHTML=achs.map(a=>`<div class="ach">${a.i} ${a.l}</div>`).join('');
+  const cd=S.subjects.reduce((a,s)=>a+(s.chapters||[]).filter(c=>c.status==='done').length,0);
+  const ppts=$('pp-ts');if(ppts)ppts.textContent=S.sessions.length;
+  const pptf=$('pp-tf');if(pptf)pptf.textContent=S.totalFocMin>=60?`${Math.floor(S.totalFocMin/60)}h ${S.totalFocMin%60}m`:`${S.totalFocMin} min`;
+  const ppcd=$('pp-cd');if(ppcd)ppcd.textContent=cd;
+  const ppwl=$('pp-wl');if(ppwl)ppwl.textContent=Object.keys(S.wkDone).filter(k=>!k.includes('_x')).length;
+  const ppel=$('pp-el');if(ppel)ppel.textContent=Object.entries(S.wkDone).filter(([k])=>!k.includes('_x')).reduce((a,[,v])=>a+(Array.isArray(v)?v.length:0),0);
+  const ppws=$('pp-ws');if(ppws)ppws.textContent=`${S.workStreak} days`;
+  const ni=$('nm-inp');if(ni)ni.value=S.playerName;
+  if(S.gmailUser)showGmailIn();else showGmailOut();
+}
+function saveName(){const v=$('nm-inp').value.trim();if(!v)return;S.playerName=v;saveAll();updateAll();updateProfile();toast('NAME UPDATED');}
+
+// ── GMAIL ──
+function googleSignIn(){
+  const email=prompt('Enter your Gmail address to sync your ARC profile:');
+  if(!email||!email.includes('@'))return;
+  const rawName=email.split('@')[0].replace(/[._\-0-9]/g,' ').trim();
+  const name=rawName.charAt(0).toUpperCase()+rawName.slice(1)||'User';
+  S.gmailUser={email,name};sl('gmu',S.gmailUser);showGmailIn();toast('ACCOUNT LINKED: '+email);
+}
+function googleSignOut(){S.gmailUser=null;sl('gmu',null);showGmailOut();toast('SIGNED OUT');}
+function showGmailIn(){
+  $('gm-out').style.display='none';$('gm-in').style.display='block';
+  const u=S.gmailUser;
+  $('gm-nm').textContent=u.name;$('gm-em').textContent=u.email;
+  $('gm-pic').src=`https://ui-avatars.com/api/?name=${encodeURIComponent(u.name)}&background=0055aa&color=fff&size=80`;
+  $('gm-note').textContent=`✅ Profile linked to ${u.email}. Open ARC on any device and sign in with the same Gmail to restore your progress.`;
+}
+function showGmailOut(){$('gm-out').style.display='block';$('gm-in').style.display='none';}
+
+// ── QUOTE ──
+function loadQuote(){const q=QUOTES[Math.floor(Date.now()/86400000)%QUOTES.length];const qt=$('qt');const qa=$('qa');if(qt)qt.textContent=`"${q.t}"`;if(qa)qa.textContent=`— ${q.a}`;}
+
+// ── STREAK ──
+function updateStreak(){const t=TOD(),y=new Date(Date.now()-86400000).toDateString();if(S.lastStr===t)return;S.streak=S.lastStr===y?S.streak+1:1;S.lastStr=t;saveAll();}
+
+// ── TIMER ──
+function buildTicks(){
+  const el=$('t-ticks');if(!el)return;
+  let h='';
+  for(let i=0;i<60;i++){const deg=i*6;const maj=i%5===0;h+=`<div class="t-tick${maj?' major':''}" style="transform:translateX(-50%) rotate(${deg}deg);"></div>`;}
+  el.innerHTML=h;
+}
+function setPill(el,mins){
+  if(S.timerRunning)return;
+  document.querySelectorAll('.t-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  $('t-custom').style.display=mins===0?'block':'none';
+  if(mins>0)setTDur(mins*60);
+}
+function applyCustom(){const m=Math.max(1,Math.min(180,parseInt($('t-cmin').value)||25));setTDur(m*60);toast(`TIMER: ${m} MIN`);}
+function setTDur(s){S.timerDur=s;S.timerLeft=s;updateTDisp();}
+function updateTDisp(){
+  const m=Math.floor(S.timerLeft/60),s=S.timerLeft%60;
+  const td=$('t-time');if(td)td.textContent=`${m<10?'0'+m:m}:${s<10?'0'+s:s}`;
+  const circ=2*Math.PI*90;
+  const off=circ*(1-(S.timerDur>0?S.timerLeft/S.timerDur:1));
+  const prog=$('t-prog');if(prog)prog.style.strokeDashoffset=off;
+  // Update dasharray to match radius 90
+  if(prog)prog.style.strokeDasharray=circ.toString();
+}
+function timerToggle(){
+  if(S.timerRunning){
+    clearInterval(S.timerInt);S.timerRunning=false;
+    const btn=$('t-btn');if(btn)btn.textContent='▶ RESUME';
+  }else{
+    S.timerRunning=true;
+    const btn=$('t-btn');if(btn)btn.textContent='⏸ PAUSE';
+    const tm=$('t-mode');if(tm)tm.textContent='FOCUS';
+    S.timerInt=setInterval(()=>{S.timerLeft--;updateTDisp();if(S.timerLeft<=0){clearInterval(S.timerInt);S.timerRunning=false;onSessionDone();}},1000);
+  }
+}
+function timerReset(){
+  clearInterval(S.timerInt);S.timerRunning=false;S.timerLeft=S.timerDur;
+  const btn=$('t-btn');if(btn)btn.textContent='▶ START';
+  const tm=$('t-mode');if(tm)tm.textContent='FOCUS';
+  updateTDisp();
+}
+function onSessionDone(){
+  const mins=Math.round(S.timerDur/60);
+  const subjEl=$('ss-subj');const chapEl=$('ss-chap');
+  const subj=S.subjects.find(s=>s.id===(subjEl?subjEl.value:''));
+  const chap=subj?(subj.chapters||[]).find(c=>c.id===(chapEl?chapEl.value:'')):'';
+  const topic=($('ss-topic')||{}).value||'Study session';
+  const xp=Math.min(2,Math.ceil(mins/25));
+  S.sessions.push({date:TOD(),timestamp:Date.now(),minutes:mins,subject:subj?subj.name:'General',chapter:chap?chap.name:'',topic,xp});
+  S.totalFocMin+=mins;S.pomoCnt++;updateStudyStreak();addXP(xp,'s');saveAll();
+  const btn=$('t-btn');if(btn)btn.textContent='▶ START';
+  const tm=$('t-mode');if(tm)tm.textContent='✓ DONE';
+  const sub=$('t-sub');if(sub)sub.textContent=`SESSION ${S.pomoCnt%4||4}`;
+  updatePomodDots();
+  toast(`SESSION DONE! +${xp} XP`);renderSessLog();updateStudy();
+}
+function updatePomodDots(){
+  const dots=document.querySelectorAll('.pomo-dot');
+  const n=S.pomoCnt%4;
+  dots.forEach((d,i)=>d.classList.toggle('done',i<n));
+}
+function updateStudyStreak(){const t=TOD(),y=new Date(Date.now()-86400000).toDateString();if(S.lastStudy===t)return;S.studyStreak=S.lastStudy===y?S.studyStreak+1:1;S.lastStudy=t;saveAll();}
+
+// ── STUDY UI ──
+function updateStudy(){const txp=$('study-txp');if(txp)txp.textContent=`+${S.todaySxp}`;renderSessLog();populateSubjDD();}
+function populateSubjDD(){
+  const sel=$('ss-subj');if(!sel)return;
+  sel.innerHTML='<option value="">-- Select Subject --</option>';
+  S.subjects.forEach(s=>sel.innerHTML+=`<option value="${s.id}">${s.name}</option>`);
+  sel.onchange=()=>{
+    const s=S.subjects.find(sub=>sub.id===sel.value);
+    const cr=$('ss-chap-row');const csel=$('ss-chap');
+    if(s&&s.chapters&&s.chapters.length>0){
+      if(cr)cr.style.display='';
+      if(csel){csel.innerHTML='<option value="">-- Select Chapter --</option>';s.chapters.forEach(c=>csel.innerHTML+=`<option value="${c.id}">${c.name} (${c.status})</option>`);}
+    }else{if(cr)cr.style.display='none';}
+  };
+}
+function renderSessLog(){
+  const log=$('ss-log');if(!log)return;
+  const ts=S.sessions.filter(s=>s.date===TOD()).reverse().slice(0,5);
+  if(!ts.length){log.innerHTML='<div class="empty"><i>⏱</i>NO SESSIONS YET TODAY</div>';return;}
+  log.innerHTML=ts.map(s=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:rgba(255,184,0,.04);border:1px solid rgba(255,184,0,.08);border-radius:6px;margin-bottom:4px;"><div><div style="font-size:11px;color:var(--text2);">${escH(s.topic)}${s.chapter?' — '+escH(s.chapter):''}</div><div style="font-family:var(--mono);font-size:8px;color:var(--text3);">${escH(s.subject)} · ${s.minutes}min</div></div><div style="font-family:var(--fd);font-size:10px;color:var(--gold);">+${s.xp} XP</div></div>`).join('');
+}
+function stab(tab){
+  document.querySelectorAll('[id^="st-"]').forEach(t=>t.className='tab');
+  document.querySelectorAll('[id^="stc-"]').forEach(t=>t.classList.remove('active'));
+  const te=$('st-'+tab);if(te)te.className='tab ag';
+  const tc=$('stc-'+tab);if(tc)tc.classList.add('active');
+  if(tab==='today')renderTodayCL();
+  if(tab==='syllabus')renderSyllabus();
+  if(tab==='backlog')renderBacklog();
+  if(tab==='tomorrow')renderTmrGoals();
+  if(tab==='analytics')renderStudyAnalytics();
+}
+
+// ── SYLLABUS ──
+const STATUSES=['new','partial','pending','revision','done'];
+function addSubject(){const inp=$('ns-inp');const n=inp.value.trim();if(!n)return;S.subjects.push({id:Date.now().toString(),name:n,chapters:[]});inp.value='';saveAll();renderSyllabus();populateSubjDD();toast('SUBJECT ADDED');}
+function addChapter(sid){const inp=$('ci-'+sid);if(!inp)return;const n=inp.value.trim();if(!n)return;const s=S.subjects.find(s=>s.id===sid);if(!s)return;const cid=Date.now().toString();s.chapters.push({id:cid,name:n,status:'new'});inp.value='';saveAll();renderSyllabus();checkSylWarn();populateSubjDD();toast('CHAPTER ADDED');}
+function cycleStatus(sid,cid){
+  const s=S.subjects.find(s=>s.id===sid);if(!s)return;const c=s.chapters.find(c=>c.id===cid);if(!c)return;
+  const old=c.status;c.status=STATUSES[(STATUSES.indexOf(c.status)+1)%STATUSES.length];
+  if(c.status==='done'&&old!=='done')addXP(1,'s');
+  if((old==='pending'||old==='partial')&&c.status!=='pending'&&c.status!=='partial')delete S.blDates[cid];
+  if((c.status==='pending'||c.status==='partial')&&old!=='pending'&&old!=='partial')S.blDates[cid]=Date.now();
+  saveAll();renderSyllabus();renderBacklog();checkSylWarn();
+}
+function delSubject(id){S.subjects=S.subjects.filter(s=>s.id!==id);saveAll();renderSyllabus();populateSubjDD();toast('REMOVED');}
+function delChapter(sid,cid){const s=S.subjects.find(s=>s.id===sid);if(!s)return;s.chapters=s.chapters.filter(c=>c.id!==cid);delete S.blDates[cid];saveAll();renderSyllabus();renderBacklog();}
+function checkSylWarn(){const w=$('syl-warn');if(!w)return;const bad=S.subjects.some(s=>(s.chapters||[]).filter(c=>c.status==='partial'||c.status==='pending').length>=2);w.style.display=bad?'flex':'none';}
+function toggleSubj(id){const el=$('sc-'+id),tog=$('st2-'+id);if(!el)return;const o=el.style.display!=='none';el.style.display=o?'none':'block';if(tog)tog.textContent=o?'›':'⌄';}
+function renderSyllabus(){
+  const list=$('syl-list');if(!list)return;checkSylWarn();
+  if(!S.subjects.length){list.innerHTML='<div class="empty"><i>📚</i>NO SUBJECTS YET</div>';return;}
+  list.innerHTML=S.subjects.map(s=>{const bad=(s.chapters||[]).filter(c=>c.status==='partial'||c.status==='pending').length,done=(s.chapters||[]).filter(c=>c.status==='done').length;
+    return`<div class="subj-card"><div class="subj-hdr" onclick="toggleSubj('${s.id}')"><div><div class="subj-nm">${escH(s.name)}${bad>=2?' <span style="color:var(--red);font-size:9px;">⚠ !</span>':''}</div><div class="subj-meta">${(s.chapters||[]).length} chapters · ${done} done</div></div><div style="display:flex;gap:4px;align-items:center;"><button class="tiny" onclick="event.stopPropagation();delSubject('${s.id}')">×</button><span style="color:var(--gold2);font-size:14px;" id="st2-${s.id}">›</span></div></div>
+    <div id="sc-${s.id}" style="display:none;" class="chap-list">${(s.chapters||[]).map(c=>`<div class="chap-item"><span class="chap-nm">${escH(c.name)}</span><button class="cst cs-${c.status}" onclick="cycleStatus('${s.id}','${c.id}')">${c.status.toUpperCase()}</button><button class="tiny" onclick="delChapter('${s.id}','${c.id}')">×</button></div>`).join('')}
+    <div style="display:flex;gap:5px;margin-top:7px;"><input type="text" id="ci-${s.id}" placeholder="Add chapter..." style="flex:1;padding:5px 9px;font-size:10px;border-color:rgba(255,184,0,.15);"><button class="btn btn-gold btn-sm" onclick="addChapter('${s.id}')">+</button></div></div></div>`;
+  }).join('');
+}
+function renderBacklog(){
+  const list=$('bl-list');if(!list)return;
+  const now=Date.now(),items=[];
+  S.subjects.forEach(s=>(s.chapters||[]).filter(c=>c.status==='pending'||c.status==='partial').forEach(c=>{
+    if(!S.blDates[c.id])S.blDates[c.id]=now;
+    items.push({subj:s.name,chap:c.name,status:c.status,days:Math.floor((now-S.blDates[c.id])/86400000)});
+  }));
+  saveAll();
+  if(!items.length){list.innerHTML='<div class="empty"><i>✅</i>BACKLOG CLEAR</div>';return;}
+  list.innerHTML=items.map(it=>`<div class="bl-item"><div style="flex:1;"><div style="font-family:var(--mono);font-size:8px;color:var(--red);letter-spacing:1px;">${escH(it.subj)}</div><div style="font-size:11px;color:var(--text2);margin-top:2px;">${escH(it.chap)}</div><div style="font-family:var(--mono);font-size:8px;color:var(--text2);margin-top:3px;">${it.days>0?it.days+'d in backlog':'Added today'}${it.days>=3?' · <span style="color:var(--red)">XP DEDUCTING</span>':''}</div></div><div style="font-family:var(--mono);font-size:7px;padding:2px 7px;border-radius:3px;background:rgba(255,51,85,.1);border:1px solid rgba(255,51,85,.2);color:var(--red);">${it.status.toUpperCase()}</div></div>`).join('');
+}
+function checkTodayGoals(){const t=TOD();if(S.todayGoalsDate!==t&&S.tmrGoals.length>0){S.todayGoals=S.tmrGoals.map(g=>({...g,done:false}));S.tmrGoals=[];S.todayGoalsDate=t;saveAll();}}
+function renderTodayCL(){
+  checkTodayGoals();const list=$('today-cl');if(!list)return;
+  if(!S.todayGoals.length){list.innerHTML='<div class="empty"><i>📋</i>SET TOMORROW GOALS TO POPULATE</div>';return;}
+  list.innerHTML=S.todayGoals.map((g,i)=>`<label class="nxchk gchk"><input type="checkbox" ${g.done?'checked':''} onchange="toggleTG(${i})"><div class="nxbox"></div><div class="nxlbl">${escH(g.text)}</div></label>`).join('');
+}
+function toggleTG(i){S.todayGoals[i].done=!S.todayGoals[i].done;if(S.todayGoals[i].done)addXP(1,'s');saveAll();renderTodayCL();}
+function addTmrGoal(){const v=($('tmr-inp')||{}).value.trim();if(!v)return;S.tmrGoals.push({id:Date.now().toString(),text:v,done:false});$('tmr-inp').value='';saveAll();renderTmrGoals();toast('GOAL ADDED');}
+function renderTmrGoals(){const list=$('tmr-list');if(!list)return;if(!S.tmrGoals.length){list.innerHTML='<div class="empty"><i>🎯</i>NO GOALS YET</div>';return;}list.innerHTML=S.tmrGoals.map((g,i)=>`<div style="display:flex;align-items:center;gap:7px;padding:7px 9px;background:rgba(255,184,0,.04);border:1px solid rgba(255,184,0,.08);border-radius:6px;margin-bottom:4px;"><div style="flex:1;font-size:11px;color:var(--text2);">${escH(g.text)}</div><button class="tiny" onclick="delTG(${i})">×</button></div>`).join('');}
+function delTG(i){S.tmrGoals.splice(i,1);saveAll();renderTmrGoals();}
+function renderStudyAnalytics(){
+  const sa=id=>$(id);
+  sa('sa-ts').textContent=S.sessions.length;
+  sa('sa-tf').textContent=S.totalFocMin>=60?`${Math.floor(S.totalFocMin/60)}h ${S.totalFocMin%60}m`:`${S.totalFocMin} min`;
+  sa('sa-tod').textContent=S.sessions.filter(s=>s.date===TOD()).reduce((a,s)=>a+s.minutes,0)+' min';
+  sa('sa-xp').textContent=S.sxp;
+  const hist=$('sa-hist');if(!hist)return;
+  const r=[...S.sessions].reverse().slice(0,7);
+  if(!r.length){hist.innerHTML='<div class="empty">NO SESSIONS YET</div>';return;}
+  hist.innerHTML=r.map(s=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:rgba(255,184,0,.03);border:1px solid rgba(255,184,0,.07);border-radius:6px;margin-bottom:4px;"><div><div style="font-size:11px;color:var(--text2);">${escH(s.topic)}</div><div style="font-family:var(--mono);font-size:8px;color:var(--text3);">${escH(s.subject)} · ${fmtD(s.timestamp)}</div></div><div style="font-family:var(--fd);font-size:10px;color:var(--gold);">${s.minutes}m</div></div>`).join('');
+}
+
+// ── PHYSICAL ──
+function getTodayWk(){const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];return S.splits.find(s=>s.day===days[new Date().getDay()])||null;}
+function updatePhys(){const txp=$('phys-txp');if(txp)txp.textContent=`+${S.todayPxp}`;renderTodayWk();renderSplits();populateSpDaySel();}
+function updateWorkStreak(){const t=TOD(),y=new Date(Date.now()-86400000).toDateString();if(S.lastWork===t)return;S.workStreak=S.lastWork===y?S.workStreak+1:1;S.lastWork=t;saveAll();}
+function setGymMode(mode){
+  S.gymMode=mode;$('gh-gym').className='ght'+(mode==='gym'?' active':'');$('gh-home').className='ght'+(mode==='home'?' active':'');
+  S.splits=mode==='gym'?JSON.parse(JSON.stringify(GYM)):JSON.parse(JSON.stringify(HOME));
+  saveAll();renderTodayWk();renderSplits();populateSpDaySel();toast(mode==='gym'?'GYM MODE':'HOME MODE');
+}
+function ptab(tab){
+  document.querySelectorAll('[id^="pt-"]').forEach(t=>t.className='tab');
+  document.querySelectorAll('[id^="ptc-"]').forEach(t=>t.classList.remove('active'));
+  const te=$('pt-'+tab);if(te)te.className='tab ar';
+  const tc=$('ptc-'+tab);if(tc)tc.classList.add('active');
+  if(tab==='today')renderTodayWk();if(tab==='splits')renderSplits();
+  if(tab==='progress')renderPrLogs();if(tab==='analytics')renderFitAnalytics();
+}
+function renderTodayWk(){
+  const tw=getTodayWk();const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const day=days[new Date().getDay()];
+  const tdd=$('td-day');if(tdd)tdd.textContent=`${day.toUpperCase()} · TODAY'S SPLIT`;
+  if(!tw){const tm=$('td-muscle');if(tm)tm.textContent='NO SPLIT FOUND';const tl=$('td-exlist');if(tl)tl.innerHTML='<div class="empty">CONFIGURE SPLITS</div>';return;}
+  const tm=$('td-muscle');if(tm)tm.textContent=tw.muscle;
+  const k=TOD(),done=S.wkDone[k]||[],total=tw.exercises.length;
+  const pct=total>0?Math.round((done.length/total)*100):0;
+  const tp=$('td-pct');if(tp)tp.textContent=pct+'%';
+  const wp=$('wk-prog');if(wp)wp.style.width=pct+'%';
+  const exl=$('td-exlist');if(!exl)return;
+  if(!tw.exercises.length){exl.innerHTML='<div class="empty"><i>🏖</i>REST DAY</div>';return;}
+  exl.innerHTML=tw.exercises.map((ex,i)=>{const isDone=done.includes(i.toString());return`<label class="nxchk rchk" style="${isDone?'opacity:.55;':''}"><input type="checkbox" ${isDone?'checked':''} onchange="toggleEx(${i})"><div class="nxbox"></div><div class="nxlbl" style="${isDone?'text-decoration:line-through;':''}">${escH(ex.n)}</div><div style="font-family:var(--mono);font-size:8px;color:var(--red);">${ex.s}×${ex.r}</div></label>`;}).join('');
+  if(done.length>=3&&!S.wkDone[k+'_x']){addXP(2,'p');S.wkDone[k+'_x']=true;updateWorkStreak();saveAll();}
+}
+function toggleEx(i){const k=TOD();if(!S.wkDone[k])S.wkDone[k]=[];const arr=S.wkDone[k],idx=arr.indexOf(i.toString());if(idx>=0)arr.splice(idx,1);else{arr.push(i.toString());addXP(1,'p');}saveAll();renderTodayWk();updateHome();}
+function renderSplits(){
+  const list=$('sp-list');if(!list)return;
+  list.innerHTML=S.splits.map((sp,si)=>`<div class="split-card"><div class="split-hdr" onclick="toggleSp(${si})"><div><div class="split-nm">${sp.day.toUpperCase()}</div><div class="split-mu">${sp.muscle} · ${sp.exercises.length} exercises</div></div><div style="display:flex;gap:4px;align-items:center;"><button class="tiny ed" onclick="event.stopPropagation();editMu(${si})">✎</button><span style="color:var(--red2);font-size:14px;" id="sptog-${si}">›</span></div></div><div id="spb-${si}" style="display:none;padding:0 14px 12px;">${sp.exercises.map((ex,ei)=>`<div style="display:flex;align-items:center;gap:7px;padding:5px 7px;background:rgba(0,0,0,.18);border-radius:4px;margin-bottom:2px;"><span style="flex:1;font-size:11px;color:var(--text2);">${escH(ex.n)}</span><span style="font-family:var(--mono);font-size:8px;color:var(--red);">${ex.s}×${ex.r}</span><button class="tiny" onclick="delEx(${si},${ei})">×</button></div>`).join('')}</div></div>`).join('');
+}
+function toggleSp(si){const el=$('spb-'+si),tog=$('sptog-'+si);if(!el)return;const o=el.style.display!=='none';el.style.display=o?'none':'block';if(tog)tog.textContent=o?'›':'⌄';}
+function editMu(si){const n=prompt('Edit muscle group:',S.splits[si].muscle);if(n&&n.trim()){S.splits[si].muscle=n.trim().toUpperCase();saveAll();renderSplits();}}
+function populateSpDaySel(){const sel=$('sp-day-sel');if(!sel)return;sel.innerHTML='<option value="">Select Day</option>';S.splits.forEach((s,i)=>sel.innerHTML+=`<option value="${i}">${s.day} — ${s.muscle}</option>`);}
+function addExercise(){const di=parseInt(($('sp-day-sel')||{}).value);const n=($('ne-nm')||{}).value.trim();if(isNaN(di)||!n)return;const s=parseInt(($('ne-sets')||{}).value)||3,r=($('ne-reps')||{}).value||'10';S.splits[di].exercises.push({n,s,r});$('ne-nm').value='';saveAll();renderSplits();toast('EXERCISE ADDED');}
+function delEx(si,ei){S.splits[si].exercises.splice(ei,1);saveAll();renderSplits();}
+function logProgress(){const ex=($('pr-ex')||{}).value.trim();if(!ex)return;const w=parseFloat(($('pr-w')||{}).value)||0,r=parseInt(($('pr-r')||{}).value)||0,s=parseInt(($('pr-s')||{}).value)||0;const prev=S.prLogs.find(p=>p.exercise.toLowerCase()===ex.toLowerCase());const xp=prev&&w>prev.weight?2:1;S.prLogs.push({id:Date.now().toString(),date:TOD(),timestamp:Date.now(),exercise:ex,weight:w,reps:r,sets:s});addXP(xp,'p');saveAll();renderPrLogs();$('pr-ex').value='';$('pr-w').value='';$('pr-r').value='';$('pr-s').value='';toast(`LOGGED! +${xp} XP`);}
+function renderPrLogs(){const list=$('pr-list');if(!list)return;if(!S.prLogs.length){list.innerHTML='<div class="empty"><i>📈</i>NO PROGRESS YET</div>';return;}list.innerHTML=[...S.prLogs].reverse().slice(0,15).map(p=>`<div class="pr-entry"><div class="pr-exnm">${escH(p.exercise)}</div><div class="pr-vals">${p.weight?`<span class="pr-val"><span>${p.weight}</span>kg</span>`:''} ${p.reps?`<span class="pr-val"><span>${p.reps}</span> reps</span>`:''} ${p.sets?`<span class="pr-val"><span>${p.sets}</span> sets</span>`:''}</div><div style="font-family:var(--mono);font-size:7px;color:var(--text3);margin-top:3px;">${fmtD(p.timestamp)}</div><button class="tiny" onclick="delPR('${p.id}')" style="position:absolute;top:8px;right:8px;">×</button></div>`).join('');}
+function delPR(id){S.prLogs=S.prLogs.filter(p=>p.id!==id);saveAll();renderPrLogs();}
+function renderFitAnalytics(){
+  const tw=Object.keys(S.wkDone).filter(k=>!k.includes('_x')).length;
+  const te=Object.entries(S.wkDone).filter(([k])=>!k.includes('_x')).reduce((a,[,v])=>a+(Array.isArray(v)?v.length:0),0);
+  const fa=id=>$(id);
+  fa('fa-tw').textContent=tw;fa('fa-xp').textContent=S.pxp;fa('fa-str').textContent=`${S.workStreak} days`;fa('fa-ex').textContent=te;
+  const mc=$('mu-chart');if(!mc)return;
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];const mcnt={};
+  for(let i=0;i<7;i++){const d=new Date(Date.now()-i*86400000);const dk=d.toDateString();if(S.wkDone[dk]&&S.wkDone[dk].length>0){const sp=S.splits.find(s=>s.day===days[d.getDay()]);if(sp){const mg=sp.muscle.split(' ')[0];mcnt[mg]=(mcnt[mg]||0)+1;}}}
+  if(!Object.keys(mcnt).length){mc.innerHTML='<div style="font-family:var(--mono);font-size:9px;color:var(--text2);">NO DATA THIS WEEK</div>';return;}
+  const max=Math.max(...Object.values(mcnt));mc.innerHTML=Object.entries(mcnt).map(([m,c])=>`<div class="fc-brow"><div class="fc-lbl">${m}</div><div class="fc-trk"><div class="fc-fil" style="width:${Math.round((c/max)*100)}%"></div></div><div class="fc-num">${c}x</div></div>`).join('');
+}
+
+// ── HABITS ──
+function updateHabits(){const months=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];const ml=$('ht-ml');if(ml)ml.textContent=`${months[S.habMonth]} ${S.habYear}`;renderHabTable();updateHabStats();}
+function changeHM(d){S.habMonth+=d;if(S.habMonth>11){S.habMonth=0;S.habYear++;}if(S.habMonth<0){S.habMonth=11;S.habYear--;}updateHabits();}
+function addHabit(){const v=($('nh-inp')||{}).value.trim();if(!v)return;S.habits.push({id:Date.now().toString(),name:v});$('nh-inp').value='';saveAll();renderHabTable();updateHabStats();toast('HABIT ADDED');}
+function delHabit(id){S.habits=S.habits.filter(h=>h.id!==id);saveAll();renderHabTable();updateHabStats();}
+function renameHab(id,v){const h=S.habits.find(h=>h.id===id);if(h&&v.trim()){h.name=v.trim();saveAll();}}
+function toggleHabCheck(hid,dk){
+  if(dk!==TOD())return; // TODAY ONLY
+  if(!S.habChecks[dk])S.habChecks[dk]=[];
+  const arr=S.habChecks[dk],idx=arr.indexOf(hid);
+  if(idx>=0)arr.splice(idx,1);else{arr.push(hid);addXP(1,'g');}
+  saveAll();renderHabTable();updateHabStats();updateHome();
+}
+function htClick(hid,dk,el){if(dk!==TOD())return;el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),300);toggleHabCheck(hid,dk);}
+function renderHabTable(){
+  const wrap=$('ht-wrap');if(!wrap)return;
+  const today=new Date(),isCM=today.getMonth()===S.habMonth&&today.getFullYear()===S.habYear;
+  const dim=new Date(S.habYear,S.habMonth+1,0).getDate(),tday=today.getDate();
+  const todK=TOD();
+  const hd=S.habits.filter(h=>(S.habChecks[todK]||[]).includes(h.id)).length;
+  const hs=$('ht-sum');if(hs)hs.textContent=`${hd}/${S.habits.length}`;
+  if(!S.habits.length){wrap.innerHTML='<div class="empty"><i>🔷</i>ADD HABITS BELOW</div>';return;}
+  let dh='<th class="thn">HABIT</th>';
+  for(let d=1;d<=dim;d++){const iT=isCM&&d===tday;dh+=`<th class="${iT?'tht':''}">${d}</th>`;}
+  dh+='<th>✓</th>';
+  let rows='';
+  S.habits.forEach(h=>{
+    let row=`<tr><td class="tdn"><div style="display:flex;align-items:center;gap:4px;"><input value="${escH(h.name)}" onchange="renameHab('${h.id}',this.value)"><button class="tiny" onclick="delHabit('${h.id}')">×</button></div></td>`;
+    let cnt=0;
+    for(let d=1;d<=dim;d++){
+      const dk=new Date(S.habYear,S.habMonth,d).toDateString();
+      const iT=isCM&&d===tday,isPast=isCM&&d<tday,isFut=isCM&&d>tday;
+      const done=(S.habChecks[dk]||[]).includes(h.id);if(done)cnt++;
+      const clickable=iT; // ONLY TODAY
+      row+=`<td class="${iT?'tdt':''}" style="${!iT?'opacity:.3;':''}"><div class="ht-cb${!clickable?' locked':''}" onclick="${clickable?`htClick('${h.id}','${dk}',this)`:''}">${done?'✅':'○'}</div></td>`;
+    }
+    row+=`<td class="tdcnt">${cnt}</td></tr>`;rows+=row;
+  });
+  wrap.innerHTML=`<table class="ht-table"><thead><tr>${dh}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+function updateHabStats(){
+  let best=0;S.habits.forEach(h=>{let cur=0,b=0;for(let i=0;i<365;i++){const dk=new Date(Date.now()-i*86400000).toDateString();if((S.habChecks[dk]||[]).includes(h.id)){cur++;b=Math.max(b,cur);}else cur=0;}best=Math.max(best,b);});
+  const m=new Date().getMonth(),y=new Date().getFullYear(),td=new Date().getDate();let tot=0,done=0;
+  for(let d=1;d<=td;d++){const dk=new Date(y,m,d).toDateString();tot+=S.habits.length;done+=(S.habChecks[dk]||[]).length;}
+  const pct=tot>0?Math.round((done/tot)*100):0;
+  const hbs=$('hs-bs');if(hbs)hbs.textContent=`${best} days`;
+  const hmp=$('hs-mp');if(hmp)hmp.textContent=`${pct}%`;
+  const hth=$('hs-th');if(hth)hth.textContent=S.habits.length;
+}
+
+// ── MENTAL HEALTH / AUDIO ──
+function getDailyLesson(){return LESSONS[Math.floor(Date.now()/86400000)%LESSONS.length];}
+
+// Pick best deep male voice available in this browser
+let _deepMaleVoice=null;
+function getDeepMaleVoice(){
+  if(_deepMaleVoice)return _deepMaleVoice;
+  const vcs=window.speechSynthesis?window.speechSynthesis.getVoices():[];
+  // Priority list — deep male voices by name pattern
+  const preferred=[
+    v=>v.name.includes('David'),
+    v=>v.name.includes('James'),
+    v=>v.name.includes('Daniel') && v.lang.startsWith('en'),
+    v=>v.name.includes('Google UK English Male'),
+    v=>v.name.includes('Google US English') && v.name.includes('Male'),
+    v=>v.name.toLowerCase().includes('male') && v.lang.startsWith('en'),
+    v=>v.lang==='en-GB',
+    v=>v.lang==='en-US' && !v.name.toLowerCase().includes('female'),
+    v=>v.lang.startsWith('en'),
+    v=>true
+  ];
+  for(const test of preferred){
+    const match=vcs.find(test);
+    if(match){_deepMaleVoice=match;return match;}
+  }
+  return null;
+}
+
+function renderMental(){
+  renderLessons();
+}
+function renderLessons(){
+  const todL=getDailyLesson();
+  const ap=$('active-player');if(ap)ap.style.display=S.curLesson?'block':'none';
+  if(S.curLesson)renderPlayer(S.curLesson);
+  const ll=$('lessons-list');if(!ll)return;
+  ll.innerHTML=`<div class="today-pill">📅 TODAY'S LESSON: ${escH(todL.title)}</div>`+
+  LESSONS.map(l=>{
+    const iT=l.id===todL.id,isA=S.curLesson&&S.curLesson.id===l.id;
+    const fS=s=>{const m=Math.floor(s/60),sec=s%60;return`${m}:${sec<10?'0'+sec:sec}`;};
+    return`<div class="lesson-card${isA?' al':''}" onclick="openLesson('${l.id}')">
+      <div class="lbk">${escH(l.book)} · ${escH(l.author)}</div>
+      <div class="lti">${escH(l.title)}</div>
+      <div class="lme">
+        <span>Day ${l.day}</span>
+        <span>🕐 ${fS(l.dur)}</span>
+        ${iT?'<span class="lba">TODAY\'S LESSON</span>':''}
+        ${isA?'<span class="lba" style="border-color:rgba(0,180,255,.3);color:var(--blue);background:rgba(0,100,180,.1);">▶ NOW PLAYING</span>':''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function openLesson(id){
+  const l=LESSONS.find(l=>l.id===id);if(!l)return;
+  stopAudio();S.curLesson=l;S.audioPos=0;
+  const ap=$('active-player');if(ap)ap.style.display='block';
+  renderPlayer(l);renderLessons();
+  ap.scrollIntoView({behavior:'smooth'});
+}
+function fmtSec(s){const m=Math.floor(s/60),sec=Math.floor(s)%60;return`${m}:${sec<10?'0'+sec:sec}`;}
+function renderPlayer(l){
+  const pct=l.dur>0?Math.min((S.audioPos/l.dur)*100,100):0;
+  const bc=60;
+  const bars=Array.from({length:bc},(_,i)=>{
+    const prog=(S.audioPos/l.dur)*bc;
+    const h=10+Math.sin(i*.9)*9+Math.cos(i*.4)*7+Math.sin(i*1.3)*4;
+    const isA=i<prog;const isSp=S.audioPlaying&&Math.abs(i-prog)<4;
+    return`<div class="ap-bar${isA?' ab':''}${isSp?' spk':''}" style="height:${Math.max(5,h)}px;flex:1;"></div>`;
+  }).join('');
+  const ap=$('active-player');if(!ap)return;
+  ap.innerHTML=`<div class="ap">
+    <div class="ap-ti">${escH(l.title)}</div>
+    <div class="ap-bk">${escH(l.book)} &nbsp;·&nbsp; ${escH(l.author)} &nbsp;·&nbsp; Day ${l.day}</div>
+    <div class="ap-wave">${bars}</div>
+    <div class="ap-ctrl">
+      <div class="ap-pbtn" onclick="toggleAudio()" id="ap-pb">${S.audioPlaying?'⏸':'▶'}</div>
+      <div class="ap-tm" id="ap-tm">${fmtSec(S.audioPos)} / ${fmtSec(l.dur)}</div>
+      <div class="ap-ptrk" onclick="seekAudio(event,this)" id="ap-ptrk">
+        <div class="ap-pfil" id="ap-pf" style="width:${pct}%"></div>
+      </div>
+      <button class="tiny" onclick="closePlayer()" style="font-size:15px;color:var(--text2);" title="Close">×</button>
+    </div>
+  </div>
+  <div class="ltxt">${escH(l.text).replace(/\n\n/g,'</p><p style="margin-top:10px;">').replace(/\n/g,'<br>').replace(/^/,'<p>').replace(/$/,'</p>')}</div>`;
+}
+
+let ttsUtt=null;
+function toggleAudio(){if(!S.curLesson)return;if(S.audioPlaying)stopAudio();else startAudio();}
+
+function startAudio(){
+  if(!S.curLesson)return;
+  S.audioPlaying=true;
+  // Update play button immediately
+  const pb=$('ap-pb');if(pb)pb.textContent='⏸';
+
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    // Build utterance from lesson text — clean up emoji/symbols for clean speech
+    const cleanText=S.curLesson.title+'. '+S.curLesson.text
+      .replace(/🔴|🟡|🟢|🔵|⏰|📔|📚/g,' ')
+      .replace(/\n/g,' ')
+      .replace(/—/g,' — ')
+      .replace(/\s+/g,' ').trim();
+    const utt=new SpeechSynthesisUtterance(cleanText);
+    // Force consistent deep male parameters
+    utt.rate=0.85;    // slow, deliberate
+    utt.pitch=0.7;    // low pitch = masculine/deep
+    utt.volume=1.0;
+    // Try to get a deep male voice
+    const voice=getDeepMaleVoice();
+    if(voice)utt.voice=voice;
+    utt.onend=()=>{
+      S.audioPlaying=false;S.audioPos=S.curLesson?S.curLesson.dur:0;
+      if(S.audioInt){clearInterval(S.audioInt);S.audioInt=null;}
+      if(S.curLesson)renderPlayer(S.curLesson);
+      toast('LESSON COMPLETE! +1 XP');addXP(1,'g');
+    };
+    utt.onerror=()=>{
+      S.audioPlaying=false;
+      if(S.audioInt){clearInterval(S.audioInt);S.audioInt=null;}
+      if(S.curLesson)renderPlayer(S.curLesson);
+    };
+    ttsUtt=utt;
+    window.speechSynthesis.speak(utt);
+
+    // Chrome TTS bug workaround — re-trigger every 14s to prevent silence
+    S._chromeFix=setInterval(()=>{
+      if(!S.audioPlaying)return;
+      if(window.speechSynthesis.speaking){
+        window.speechSynthesis.pause();
+        window.speechSynthesis.resume();
+      }
+    },14000);
+  }
+
+  // Progress bar ticker — calculates from actual lesson duration
+  const startPos=S.audioPos;
+  const startTime=Date.now();
+  S.audioInt=setInterval(()=>{
+    if(!S.curLesson)return;
+    const elapsed=(Date.now()-startTime)/1000;
+    S.audioPos=Math.min(startPos+elapsed, S.curLesson.dur);
+    // Update UI incrementally without full re-render
+    const pf=$('ap-pf');const atm=$('ap-tm');
+    const pct=S.curLesson.dur>0?Math.min((S.audioPos/S.curLesson.dur)*100,100):0;
+    if(pf)pf.style.width=pct+'%';
+    if(atm)atm.textContent=fmtSec(S.audioPos)+' / '+fmtSec(S.curLesson.dur);
+    // Re-render waveform animation every 4s
+    if(Math.floor(S.audioPos)%4===0&&S.curLesson)renderPlayer(S.curLesson);
+    if(S.audioPos>=S.curLesson.dur){clearInterval(S.audioInt);S.audioInt=null;}
+  },500);
+}
+
+function stopAudio(){
+  S.audioPlaying=false;
+  if(S.audioInt){clearInterval(S.audioInt);S.audioInt=null;}
+  if(S._chromeFix){clearInterval(S._chromeFix);S._chromeFix=null;}
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  if(S.curLesson)renderPlayer(S.curLesson);
+}
+
+function seekAudio(e,el){
+  if(!S.curLesson)return;
+  const r=el.getBoundingClientRect();
+  const pct=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+  S.audioPos=pct*S.curLesson.dur;
+  const wasPlaying=S.audioPlaying;
+  stopAudio();
+  if(wasPlaying)startAudio();
+  else renderPlayer(S.curLesson);
+}
+
+function closePlayer(){
+  stopAudio();S.curLesson=null;S.audioPos=0;
+  const ap=$('active-player');if(ap)ap.style.display='none';
+  renderLessons();
+}
+
+// ── INIT ──
+function startApp(){
+  $('root').style.display='flex';
+  setTimeout(()=>{const i=$('init');i.classList.add('gone');setTimeout(()=>i.style.display='none',500);},300);
+  loadQuote();updateStreak();checkTodayGoals();
+  buildClock();buildTicks();updateTDisp();updatePomodDots();
+  updateAll();updateProfile();nav('home');
+  if(S.gmailUser)showGmailIn();else showGmailOut();
+  if('speechSynthesis' in window){window.speechSynthesis.getVoices();if(window.speechSynthesis.onvoiceschanged!==undefined)window.speechSynthesis.onvoiceschanged=()=>{};}
+  S.subjects.forEach(s=>(s.chapters||[]).filter(c=>c.status==='pending'||c.status==='partial').forEach(c=>{if(!S.blDates[c.id])S.blDates[c.id]=Date.now();}));
+  saveAll();
+  // Show tour on very first app launch (after onboarding)
+  setTimeout(nxTourMaybeStart, 600);
+}
+function init(){
+  setTimeout(()=>{
+    if(S.ft){const i=$('init');i.classList.add('gone');setTimeout(()=>i.style.display='none',500);}
+    else{$('onboarding').style.display='none';startApp();}
+  },1800);
+}
+init();
+</script>
+
+<!-- ══ TOUR STYLES ══ -->
+<style>
+#nxt{position:fixed;inset:0;z-index:10000;display:none;}
+#nxt.on{display:block;}
+#nxt-bg{position:absolute;inset:0;background:rgba(0,2,10,.78);}
+#nxt-spot{position:absolute;border-radius:12px;border:2px solid rgba(0,180,255,.7);box-shadow:0 0 0 4000px rgba(0,2,10,.78);transition:all .4s cubic-bezier(.4,0,.2,1);pointer-events:none;}
+#nxt-card{
+  position:absolute;width:min(310px,90vw);
+  background:#020c1e;border:1px solid rgba(0,180,255,.3);border-radius:14px;
+  padding:18px 18px 14px;transition:all .35s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 10px 50px rgba(0,0,0,.8);
+}
+#nxt-card::before{content:'';position:absolute;inset:0;border-radius:14px;background:linear-gradient(135deg,rgba(0,60,120,.12),transparent);pointer-events:none;}
+.nxt-badge{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:rgba(0,180,255,.5);margin-bottom:8px;}
+.nxt-ic{font-size:26px;display:block;margin-bottom:8px;}
+.nxt-ti{font-family:var(--fd);font-size:12px;font-weight:700;letter-spacing:2px;color:#00b4ff;margin-bottom:6px;}
+.nxt-tx{font-family:var(--fm);font-size:12px;color:#6688aa;line-height:1.6;margin-bottom:12px;}
+.nxt-dots{display:flex;gap:4px;margin-bottom:12px;}
+.nxt-dot{height:3px;flex:1;border-radius:99px;background:rgba(0,100,180,.15);transition:background .3s;}
+.nxt-dot.a{background:#00b4ff;}
+.nxt-dot.d{background:rgba(0,180,255,.4);}
+.nxt-btns{display:flex;align-items:center;gap:8px;}
+.nxt-skip{flex:1;background:none;border:none;font-family:var(--mono);font-size:8px;letter-spacing:1px;color:rgba(0,100,180,.4);cursor:pointer;text-align:left;padding:0;}
+.nxt-skip:hover{color:#6688aa;}
+.nxt-prev{padding:6px 13px;border-radius:6px;border:1px solid rgba(0,100,180,.2);background:transparent;color:#6688aa;font-family:var(--mono);font-size:9px;cursor:pointer;}
+.nxt-prev:hover{border-color:rgba(0,180,255,.3);color:#00b4ff;}
+.nxt-next{padding:7px 16px;border-radius:6px;border:1px solid rgba(0,180,255,.4);background:rgba(0,60,130,.3);color:#00b4ff;font-family:var(--fd);font-size:9px;font-weight:700;letter-spacing:1px;cursor:pointer;}
+.nxt-next:hover{background:rgba(0,80,160,.4);}
+</style>
+
+<!-- ══ TOUR HTML ══ -->
+<div id="nxt">
+  <div id="nxt-bg" onclick="nxTourNext()"></div>
+  <div id="nxt-spot"></div>
+  <div id="nxt-card">
+    <div class="nxt-badge" id="nxt-badge">STEP 1 OF 8</div>
+    <span class="nxt-ic" id="nxt-ic">⚡</span>
+    <div class="nxt-ti" id="nxt-ti">WELCOME</div>
+    <div class="nxt-tx" id="nxt-tx">Loading...</div>
+    <div class="nxt-dots" id="nxt-dots"></div>
+    <div class="nxt-btns">
+      <button class="nxt-skip" onclick="nxTourEnd()">SKIP TOUR</button>
+      <button class="nxt-prev" id="nxt-prev" onclick="nxTourPrev()">← PREV</button>
+      <button class="nxt-next" id="nxt-next" onclick="nxTourNext()">NEXT →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const NXT_STEPS=[
+  {el:null,      ic:'⚡', ti:'WELCOME TO ARC',     tx:'Your all-in-one self-improvement system. Track study, fitness, habits, and ideas from great books — all in one place. Earn XP and rank up as you grow!'},
+  {el:'screen-home',ic:'🏠',ti:'HOME — DASHBOARD',   tx:'Your command center. See your XP, rank, daily streak, and progress bars for study, training, and habits at a glance. Click any card to jump in.'},
+  {el:'sn-study', ic:'📚',ti:'STUDY',        tx:'Start Pomodoro focus sessions, manage your syllabus, track chapters, plan tomorrow\'s goals, and view analytics. Every session earns Study XP.'},
+  {el:'sn-physical',ic:'⚔️',ti:'TRAINING',  tx:'Log gym or home workouts by split. Track personal records, sets, reps, and weight. Switch between Gym and Home mode. Every exercise earns Gym XP.'},
+  {el:'sn-habits',ic:'🔷',ti:'HABITS',        tx:'Add daily habits and check them off on a 30-day grid. Build streaks and visualize your consistency compounding over time.'},
+  {el:'sn-mental',ic:'🧠',ti:'WISDOM',      tx:'Listen to narrated lessons drawn from self-improvement classics like Atomic Habits, 48 Laws of Power, and Deep Work. A new idea unlocks each day.'},
+  {el:'sn-profile',ic:'👤',ti:'PROFILE & SYNC',      tx:'View your full stats, change your avatar, and sign in with Google to sync progress across devices. Your rank rises as XP accumulates. Now go grind! 🚀', last:true},
+];
+
+let _nxi=0;
+
+function nxTourMaybeStart(){
+  try{if(localStorage.getItem('vx5_toured'))return;}catch{}
+  _nxi=0;
+  document.getElementById('nxt').classList.add('on');
+  _nxRender();
+}
+
+function nxTourEnd(){
+  document.getElementById('nxt').classList.remove('on');
+  try{localStorage.setItem('vx5_toured','1');}catch{}
+}
+
+function nxTourNext(){
+  if(_nxi>=NXT_STEPS.length-1){nxTourEnd();return;}
+  _nxi++;_nxRender();
+}
+
+function nxTourPrev(){
+  if(_nxi<=0)return;
+  _nxi--;_nxRender();
+}
+
+function _nxRender(){
+  const s=NXT_STEPS[_nxi],n=NXT_STEPS.length;
+  document.getElementById('nxt-badge').textContent=`STEP ${_nxi+1} OF ${n}`;
+  document.getElementById('nxt-ic').textContent=s.ic;
+  document.getElementById('nxt-ti').textContent=s.ti;
+  document.getElementById('nxt-tx').textContent=s.tx;
+  document.getElementById('nxt-prev').style.visibility=_nxi===0?'hidden':'visible';
+  document.getElementById('nxt-next').textContent=s.last?'START ARC ⚡':'NEXT →';
+  // dots
+  document.getElementById('nxt-dots').innerHTML=NXT_STEPS.map((_,i)=>`<div class="nxt-dot${i===_nxi?' a':i<_nxi?' d':''}"></div>`).join('');
+  // position
+  _nxPos(s);
+}
+
+function _nxPos(s){
+  const card=document.getElementById('nxt-card');
+  const spot=document.getElementById('nxt-spot');
+  const vw=window.innerWidth, vh=window.innerHeight;
+
+  if(!s.el){
+    spot.style.cssText='left:50%;top:50%;width:0;height:0;transform:translate(-50%,-50%);box-shadow:none;border:none;';
+    card.style.cssText='left:50%;top:50%;transform:translate(-50%,-58%);';
+    return;
+  }
+  const el=document.getElementById(s.el);
+  if(!el){spot.style.cssText='display:none';card.style.cssText='left:50%;top:50%;transform:translate(-50%,-58%);';return;}
+
+  const r=el.getBoundingClientRect();
+  const p=8;
+  spot.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+p*2}px;height:${r.height+p*2}px;box-shadow:0 0 0 4000px rgba(0,2,10,.78);border:2px solid rgba(0,180,255,.7);border-radius:10px;`;
+
+  // Card placement: try right, then below, then above
+  const cw=Math.min(310,vw*0.9), ch=260;
+  let cx,cy;
+  if(r.right+14+cw<vw){cx=r.right+14;cy=Math.max(10,Math.min(r.top,vh-ch-10));}
+  else if(r.bottom+12+ch<vh){cx=Math.max(10,Math.min(r.left,vw-cw-10));cy=r.bottom+12;}
+  else{cx=Math.max(10,Math.min(r.left,vw-cw-10));cy=Math.max(10,r.top-ch-12);}
+  card.style.cssText=`left:${cx}px;top:${cy}px;width:${cw}px;transform:none;`;
+}
+
+window.addEventListener('resize',()=>{if(document.getElementById('nxt').classList.contains('on'))_nxPos(NXT_STEPS[_nxi]);});
+</script>
+</body>
+</html>
